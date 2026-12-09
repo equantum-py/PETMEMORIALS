@@ -288,3 +288,18 @@ input[type=checkbox] { width: 18px; min-height: 18px; accent-color: var(--green)
 .site-header .brand-icon {border-radius:50%;}
 @media(min-width:768px){.sanctuary-steps .step:not(:last-child)::after {content:"";position:absolute;top:56px;left:calc(50% + 44px);width:calc(100% - 64px);border-top:1px dashed #b69a68;pointer-events:none;}}
 @media(max-width:767px){.sanctuary-hero .hero-copy {gap:12px;text-align:center;justify-items:center;}.sanctuary-hero .hero-copy p {max-width:34ch;}.sanctuary-hero .actions {width:100%;justify-content:center;}.sanctuary-hero .garden-album {max-width:460px;justify-self:center;gap:8px;padding:10px;}.garden-orbit {width:48px;height:48px;}.garden-orbit svg {width:25px;}.mural-card {padding:7px;border-radius:60px 60px 6px 6px / 45px 45px 6px 6px;}.mural-image {border-radius:55px 55px 3px 3px / 40px 40px 3px 3px;}.mural-dedication {font-size:.9rem;}.mural-heading {margin-bottom:12px;}.sanctuary-steps .step {padding:12px;}.sanctuary-plans .plan {padding:18px;}}
+
+/* V4 remembrance gestures */
+.remembrance {padding:clamp(16px,3vw,30px);background:#edf0e7;border:1px solid #d8dfd0;border-radius:24px 24px 8px 8px;text-align:center;}
+.remembrance-actions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.remembrance-actions button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:108px;padding:12px 6px;background:#fffdf9;color:#344b3c;border:1px solid #d8d0c1;border-radius:16px;cursor:pointer;font:inherit;font-size:.85rem;}
+.remembrance-actions button[aria-pressed=true] {background:#e5d6be;border-color:#9a7951;color:#5c422a;}
+.remembrance-actions button[aria-pressed=true] svg {fill:#b69a68;stroke:#795740;}
+.remembrance-letter {text-align:left;background:#fffdf9;border:1px solid #d8d0c1;border-radius:12px;padding:16px;}
+.remembrance-letter summary {cursor:pointer;font-weight:600;color:#263d32;}
+.remembrance-letter summary svg {vertical-align:middle;margin-right:6px;}
+.remembrance-letter[open] summary {margin-bottom:16px;}
+.remembrance-letter form {margin-top:16px;}
+.remembrance-letter .panel {margin-top:12px;overflow-wrap:anywhere;white-space:pre-wrap;}
+.remembrance p[role=status]:empty {display:none;}
+@media(max-width:480px){.remembrance-actions {gap:6px;}.remembrance-actions button {font-size:.75rem;min-height:94px;}.remembrance-actions button svg {width:23px;}}
