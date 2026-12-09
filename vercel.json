@@ -1,0 +1,3 @@
+{
+  "buildCommand": "PETMEMORIALS_MODE=browser npm run build"
+}

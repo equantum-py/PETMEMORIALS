@@ -1,0 +1,3 @@
+import {Heading} from "../ui";
+export const metadata={title:"Privacidad"};
+export default function Page(){return <section className="shell section narrow stack"><Heading title="Privacidad de la demo"/><p>Usá datos ficticios. Las cuentas, homenajes y mensajes se guardan en el almacenamiento local y las fotos cargadas en IndexedDB, siempre en este navegador.</p><p>La visibilidad y los roles simulan el recorrido de una aplicación. Cualquier persona con acceso al almacenamiento de este navegador puede leer o borrar los datos.</p><p>Para quitar tus datos, podés eliminar el memorial en Mi panel o borrar los datos de este sitio desde tu navegador.</p></section>;}

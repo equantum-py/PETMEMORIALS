@@ -1,0 +1,4 @@
+export type Plan = { id: string; name: string; photos: number; videos: number; capacity: number; price: number | null; currency: string; period: string; benefits: string; active: number };
+export type Account = { id: string; email: string; name: string; secret: string; role: string; plan: string; suspended: number; verified: number };
+export type Memorial = { id: string; owner: string | null; slug: string; name: string; species: string; born: string; died: string; title: string; dedication: string; story: string; favorite: string; visibility: string; state: string; messages: number; photos: string; created: string; published: string | null };
+export type Message = { id: string; memorial: string; name: string; body: string; email: string; state: string; created: string; pet?: string; reports?: number };

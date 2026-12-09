@@ -6,7 +6,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:demo": "node tests/demo.mjs"
+    "test:demo": "node tests/demo.mjs",
+    "test:browser": "node tests/browser-demo.mjs"
   },
   "license": "ISC",
   "type": "module",

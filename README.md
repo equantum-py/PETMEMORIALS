@@ -2,7 +2,20 @@
 
 Memoriales digitales para mascotas. Demo funcional de eQuantum Consulting, Paraguay.
 
-## Ejecutar
+## Demo en Vercel
+
+El build de Vercel selecciona automáticamente el modo navegador. Los datos iniciales vienen de JSON, los cambios se guardan en LocalStorage y las fotos en IndexedDB. Registro, roles, planes y pagos son simulados. Los homenajes creados en la demo solo aparecen en el navegador y dominio donde se guardaron.
+
+Para probar ese mismo modo localmente:
+
+```bash
+npm ci
+PETMEMORIALS_MODE=browser npm run dev
+```
+
+Entrá como administrador de prueba desde Iniciar sesión. Usá únicamente información ficticia.
+
+## Ejecutar con SQLite
 
 Requiere Node.js 24 o superior con `node:sqlite` y npm.
 
@@ -26,7 +39,7 @@ npm run typecheck
 
 Inicio, galería, planes, cuentas de prueba, creación y borradores, galería de fotos, enlaces, privacidad por memorial, mensajes moderados, denuncias, panel del propietario, panel administrativo y operaciones de plan simuladas.
 
-SQLite, imágenes privadas en disco y buzón local permiten ejecutar el circuito en una sola máquina. La migración inicial para Supabase está en `supabase/migrations/` y requiere completar la integración antes de un despliegue persistente en Vercel.
+SQLite, imágenes privadas en disco y buzón local permiten ejecutar el circuito en una sola máquina. La migración inicial para Supabase está en `supabase/migrations/`. El modo navegador funciona sin ella.
 
 - [Arquitectura](docs/arquitectura.md)
 - [Decisiones](docs/decisiones.md)

@@ -1,0 +1,128 @@
+{
+  "pets": [
+    {
+      "slug": "luna",
+      "name": "Luna",
+      "species": "perro",
+      "born": "2012-07-19",
+      "died": "2025-06-12",
+      "title": "Donde había sol, estaba Luna",
+      "dedication": "Gracias por enseñarnos a disfrutar las cosas simples.",
+      "story": "Luna tenía su lugar favorito junto a la ventana. Cuando la luz se movía, ella se movía también. Supo acompañarnos en los días largos y convertir cualquier vuelta a casa en una fiesta.",
+      "favorite": "Sus carreras por el jardín, siempre con una ramita en la boca.",
+      "id": "luna",
+      "owner": null,
+      "visibility": "public",
+      "state": "published",
+      "messages": 1,
+      "photos": "[\"/photos/luna.webp\"]",
+      "created": "2025-06-12",
+      "published": "2025-06-12"
+    },
+    {
+      "slug": "milo",
+      "name": "Milo",
+      "species": "gato",
+      "born": "2014-04-03",
+      "died": "2025-04-16",
+      "title": "La calma de las tardes",
+      "dedication": "Todavía buscamos tu silueta en el sillón.",
+      "story": "Milo llegó una tarde de lluvia. Desde entonces, nuestras tardes conocieron el sonido de su ronroneo, su curiosidad por las cajas y sus siestas en los libros que queríamos leer.",
+      "favorite": "Cuando se instalaba sobre el libro apenas lo abríamos.",
+      "id": "milo",
+      "owner": null,
+      "visibility": "public",
+      "state": "published",
+      "messages": 1,
+      "photos": "[\"/photos/milo.webp\"]",
+      "created": "2025-04-16",
+      "published": "2025-04-16"
+    },
+    {
+      "slug": "pepa",
+      "name": "Pepa",
+      "species": "otra",
+      "born": "2018-02-10",
+      "died": "2025-02-20",
+      "title": "Una alegría pequeña y enorme",
+      "dedication": "Lo chiquito también puede dejarnos recuerdos gigantes.",
+      "story": "Pepa asomaba las orejas cuando escuchaba que alguien abría la puerta. Tenía una debilidad por el perejil fresco y le encantaba esconderse detrás de una manta.",
+      "favorite": "El saltito que daba cuando sacábamos el perejil.",
+      "id": "pepa",
+      "owner": null,
+      "visibility": "public",
+      "state": "published",
+      "messages": 1,
+      "photos": "[\"/photos/pepa.webp\"]",
+      "created": "2025-02-20",
+      "published": "2025-02-20"
+    }
+  ],
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free",
+      "photos": 1,
+      "benefits": "Historia y dedicatoria|Mensajes con aprobación|Enlace local",
+      "videos": 0,
+      "capacity": 30,
+      "price": null,
+      "currency": "PYG",
+      "period": "pendiente",
+      "active": 1
+    },
+    {
+      "id": "premium",
+      "name": "Premium",
+      "photos": 8,
+      "benefits": "Álbum con más fotografías|Historia y dedicatoria|Mensajes con aprobación",
+      "videos": 0,
+      "capacity": 30,
+      "price": null,
+      "currency": "PYG",
+      "period": "pendiente",
+      "active": 1
+    },
+    {
+      "id": "premium-plus",
+      "name": "Premium Plus",
+      "photos": 20,
+      "benefits": "Álbum ampliado|Historia y dedicatoria|Mensajes con aprobación",
+      "videos": 0,
+      "capacity": 30,
+      "price": null,
+      "currency": "PYG",
+      "period": "pendiente",
+      "active": 1
+    }
+  ],
+  "messages": [
+    {
+      "id": "example-luna",
+      "memorial": "luna",
+      "name": "Familia · Ejemplo",
+      "body": "Siempre vamos a guardar un lugar para vos en nuestros recuerdos.",
+      "email": "",
+      "state": "approved",
+      "created": "2025-06-12"
+    },
+    {
+      "id": "example-milo",
+      "memorial": "milo",
+      "name": "Familia · Ejemplo",
+      "body": "Siempre vamos a guardar un lugar para vos en nuestros recuerdos.",
+      "email": "",
+      "state": "approved",
+      "created": "2025-04-16"
+    },
+    {
+      "id": "example-pepa",
+      "memorial": "pepa",
+      "name": "Familia · Ejemplo",
+      "body": "Siempre vamos a guardar un lugar para vos en nuestros recuerdos.",
+      "email": "",
+      "state": "approved",
+      "created": "2025-02-20"
+    }
+  ]
+}
