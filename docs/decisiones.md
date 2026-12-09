@@ -15,3 +15,11 @@ Se distribuyen como WebP optimizados dentro del repositorio bajo la licencia de 
 Los dieciséis retratos nuevos de `public/photos/mural/` se generaron para esta aplicación y se optimizaron en WebP. Los nombres, autores e historias asociados son ficticios. Los tres retratos anteriores conservan sus fuentes de Unsplash. La interfaz identifica los homenajes ficticios en la tarjeta y en el memorial.
 
 El mural muestra doce publicaciones y permite cargar las restantes. La reacción se guarda por navegador, sin un total agregado. Los datos guardados con la versión anterior incorporan las nuevas muestras sin sustituir memoriales, sesiones ni fotografías existentes.
+
+## Sistema visual V3
+
+Los colores, radios, tamaños de control, escalas tipográficas y espacios compartidos se definen en `app/design.css`. `app/styles.css` utiliza estas variables en las vistas públicas y en los componentes de los flujos. El sistema de composición usa un máximo de 1280 px y una cuadrícula de doce columnas. El mural usa filas de CSS Grid de dos, tres o cuatro tarjetas según el ancho. La dedicatoria completa se conserva en el memorial.
+
+La foto editorial de portada se generó para esta aplicación. Se conserva en WebP y se encuadra en un marco rectangular.
+
+Con la aplicación iniciada, `node tests/layout.mjs` verifica geometría, imágenes, navegación móvil, acordeón y accesibilidad de la portada. `LAYOUT_CAPTURES` permite guardar capturas completas para las ocho resoluciones.

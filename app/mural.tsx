@@ -47,6 +47,7 @@ export function Mural({pets,browser=false}:{pets:Tribute[];browser?:boolean}) {
         <label className="mural-search"><Search size={18} aria-hidden="true"/><span className="sr-only">Buscar por nombre de mascota</span><input type="search" placeholder="Buscar por nombre" value={query} maxLength={80} onChange={event=>{setQuery(event.target.value);setLimit(batchSize);}}/></label>
         <div className="mural-filters" role="group" aria-label="Filtrar por especie">{filters.map(([value,label])=><button type="button" key={label} aria-pressed={filter===value} onClick={()=>{setFilter(value);setLimit(batchSize);}}>{label}</button>)}</div>
       </div>
+      <p className="mural-results" role="status">{matches.length === 1 ? "1 homenaje" : matches.length + " homenajes"}</p>
       {matches.length>0?<div className="mural-grid">{matches.slice(0,limit).map(pet=>{
         const src=JSON.parse(pet.photos)[0] as string|undefined;
         const active=honored.includes(pet.id);
@@ -57,8 +58,8 @@ export function Mural({pets,browser=false}:{pets:Tribute[];browser?:boolean}) {
             {browser?<BrowserPhoto source={src} alt={pet.name}/>:<Photo src={src} alt={pet.name}/>}
           </Link>
           <div className="mural-body">
-            <div className="mural-meta">{species[pet.species]||"Mascota"}{years&&" · "+years}</div>
-            <h3><Link href={"/memorial/"+pet.slug}>{pet.name} <ArrowUpRight size={15} aria-hidden="true"/></Link></h3>
+            <h3><Link href={"/memorial/"+pet.slug}><span>{pet.name}</span><ArrowUpRight size={15} aria-hidden="true"/></Link></h3>
+            <div className="mural-meta"><span>{species[pet.species]||"Mascota"}</span>{years&&<span className="mural-years">{years}</span>}</div>
             <p className="mural-dedication">{pet.dedication}</p>
             <div className="mural-credit">
               <div><span>{author}</span>{pet.owner===null&&<small>Homenaje ficticio</small>}</div>

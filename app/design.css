@@ -1,0 +1,41 @@
+:root {
+  --ivory: #faf8f3;
+  --paper: #fffdf9;
+  --ink: #292d29;
+  --green: #304a3d;
+  --green-hover: #23382e;
+  --surface: #edf0e9;
+  --beige: #eee5d8;
+  --muted: #505c53;
+  --line: #d9ded4;
+  --outline: #909c90;
+  --focus: #914e39;
+  --rose: #854b3d;
+  --shadow: 0 8px 22px #26392c0a;
+  --shadow-raised: 0 8px 24px #26392c15;
+  --serif: "Cormorant Garamond Variable", Georgia, serif;
+  --sans: "DM Sans Variable", sans-serif;
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-base: 1rem;
+  --text-lead: 1.125rem;
+  --title-card: 1.25rem;
+  --title-section: clamp(2rem, 3.35vw, 3.25rem);
+  --title-display: clamp(2.75rem, 5.1vw, 4.625rem);
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 56px;
+  --space-8: 64px;
+  --gutter: var(--space-4);
+  --grid-gap: var(--space-3);
+  --radius: 12px;
+  --control: 48px;
+  --container: 1280px;
+}
+@media (max-width: 767px) {
+  :root { --gutter: var(--space-2); --grid-gap: var(--space-2); }
+}
