@@ -12,15 +12,15 @@ const steps = [
 export function HomeView({mural,plans}:{mural:React.ReactNode;plans:React.ReactNode}) {
   return <>
     <section className="hero shell layout-grid">
-      <div className="hero-copy">
-        <h1>Hay amores que <em>permanecen</em> para siempre.</h1>
-        <p>Un espacio para honrar su vida, compartir lo que significó para vos y guardar los recuerdos que más querés.</p>
+      <div className="hero-copy"><span className="garden-eyebrow">PETMEMORIALS · Jardín de recuerdos</span>
+        <h1>Sus huellas <em>permanecen.</em></h1>
+        <p>Un lugar para recordar a quienes nos enseñaron a amar sin palabras.</p>
         <div className="actions">
-          <Link className="button" href="/crear-memorial">Crear un memorial <ArrowRight size={17} aria-hidden="true"/></Link>
-          <Link className="button outline" href="#mural">Explorar memoriales</Link>
+          <Link className="button" href="/crear-memorial">Crear un homenaje <ArrowRight size={17} aria-hidden="true"/></Link>
+          <Link className="button outline" href="#mural">Recorrer los recuerdos</Link>
         </div>
       </div>
-      <div className="hero-photo"><Photo src="/photos/hero-editorial.webp" alt="Un golden retriever descansando sobre una manta en el jardín" eager/></div>
+      <div className="hero-photo garden-album"><figure className="garden-main"><Photo src="/photos/hero-editorial.webp" alt="Un perro descansando en el jardín" eager/><figcaption>El amor deja huellas.</figcaption></figure><figure><Photo src="/photos/milo.webp" alt="Un gato"/><figcaption>Pequeños momentos</figcaption></figure><figure><Photo src="/photos/pepa.webp" alt="Un conejo"/><figcaption>Grandes recuerdos</figcaption></figure></div>
     </section>
     {mural}
     <section className="shell section" id="como-funciona">
@@ -37,7 +37,7 @@ export function HomeView({mural,plans}:{mural:React.ReactNode;plans:React.ReactN
       </div>
     </section>
     <section className="shell section">
-      <div className="section-top"><div><h2>Elegí tu plan</h2><p>Elegí cuánto espacio querés para sus recuerdos.</p></div><Link className="text-link" href="/planes">Ver planes <ArrowRight size={16} aria-hidden="true"/></Link></div>
+      <div className="section-top"><div><h2>Formas de preservar sus recuerdos</h2><p>Elegí cuánto espacio querés para sus recuerdos.</p></div><Link className="text-link" href="/planes">Ver planes <ArrowRight size={16} aria-hidden="true"/></Link></div>
       {plans}
     </section>
     <section className="faq-section">
