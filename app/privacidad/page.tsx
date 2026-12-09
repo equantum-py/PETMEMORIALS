@@ -1,0 +1,3 @@
+import { Heading } from "../ui";
+export const metadata={title:"Privacidad"};
+export default function Page(){return <section className="shell section narrow stack"><Heading title="Privacidad de la demo"/><p>Usá datos ficticios. El entorno guarda los datos de cuenta, homenajes, fotografías y mensajes que ingreses.</p><p>Un memorial público aparece en la galería. Un memorial no listado está disponible por enlace. Un memorial privado solo puede verlo su propietario o la administración autorizada.</p><p>El correo opcional de un visitante queda registrado junto al mensaje y se omite en la página pública. Podés eliminar tus memoriales desde Mi panel.</p></section>;}

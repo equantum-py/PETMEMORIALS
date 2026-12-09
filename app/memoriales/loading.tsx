@@ -1,0 +1,1 @@
+export default function Loading(){return <div className="shell section" aria-busy="true" aria-label="Cargando memoriales"><div className="grid three">{[1,2,3].map(i=><div className="placeholder" key={i}/>)}</div></div>;}
