@@ -3,6 +3,7 @@ import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { randomUUID, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { examples } from "./content";
+import { tributeFixtures } from "./mural";
 
 import type { Memorial, Account } from "./models";
 export type { Memorial, Account, Message, Plan } from "./models";
@@ -53,6 +54,10 @@ export function db() {
         connection.prepare("INSERT INTO memorials(id,slug,name,species,born,died,title,dedication,story,favorite,visibility,state,photos,published) VALUES (?,?,?,?,?,?,?,?,?,?,'public','published',?,?)").run(id, pet.slug, pet.name, pet.species, pet.born, pet.died, pet.title, pet.dedication, pet.story, pet.favorite, JSON.stringify([pet.photo]), pet.died);
         connection.prepare("INSERT INTO messages(id,memorial,name,body,state) VALUES (?,?,?,?,'approved')").run(randomUUID(), id, "Familia · Ejemplo", "Siempre vamos a guardar un lugar para vos en nuestros recuerdos.");
       }
+    }
+    if (connection.prepare("INSERT OR IGNORE INTO seeds VALUES ('mural-v2')").run().changes) {
+      const insert=connection.prepare("INSERT OR IGNORE INTO memorials(id,slug,name,species,born,died,title,dedication,story,favorite,visibility,state,photos,published) VALUES (?,?,?,?,?,?,?,?,?,?,'public','published',?,?)");
+      for (const pet of tributeFixtures) insert.run(pet.id,pet.slug,pet.name,pet.species,pet.born,pet.died,pet.title,pet.dedication,pet.story,pet.favorite,pet.photos,pet.published);
     }
     const admin = process.env.DEMO_ADMIN_PASSWORD;
     if (admin && admin.length >= 12 && !connection.prepare("SELECT id FROM accounts WHERE email='admin@example.test'").get()) {

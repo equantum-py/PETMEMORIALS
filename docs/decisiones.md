@@ -9,3 +9,9 @@ Las fotografías de ejemplo provienen de Unsplash y las historias son ficticias.
 ## Fotografías de ejemplo
 
 Se distribuyen como WebP optimizados dentro del repositorio bajo la licencia de Unsplash. Fuentes: [Portada](https://images.unsplash.com/photo-1558788353-f76d92427f16), [Luna](https://images.unsplash.com/photo-1633722715463-d30f4f325e24), [Milo](https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba) y [Pepa](https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308). [Licencia](https://unsplash.com/license).
+
+## Mural de recuerdos
+
+Los dieciséis retratos nuevos de `public/photos/mural/` se generaron para esta aplicación y se optimizaron en WebP. Los nombres, autores e historias asociados son ficticios. Los tres retratos anteriores conservan sus fuentes de Unsplash. La interfaz identifica los homenajes ficticios en la tarjeta y en el memorial.
+
+El mural muestra doce publicaciones y permite cargar las restantes. La reacción se guarda por navegador, sin un total agregado. Los datos guardados con la versión anterior incorporan las nuevas muestras sin sustituir memoriales, sesiones ni fotografías existentes.

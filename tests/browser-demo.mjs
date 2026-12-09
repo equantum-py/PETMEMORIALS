@@ -23,6 +23,26 @@ try{
     }
   }
   console.log("PASS 12 routes at 6 widths");
+  await page.goto("/");
+  const mural=page.getByRole("region",{name:"Mural de recuerdos"});
+  const cards=mural.locator("article");
+  assert.equal(await cards.count(),12);
+  assert.equal(await page.getByText("Modo demo",{exact:false}).count(),0);
+  await mural.getByRole("button",{name:"Ver más homenajes"}).click();
+  assert.equal(await cards.count(),19);
+  const photos=await cards.locator(".mural-image img").evaluateAll(images=>images.map(image=>image.getAttribute("src")));
+  assert.equal(new Set(photos).size,19);
+  await mural.getByRole("button",{name:"Otras mascotas"}).click();
+  assert.equal(await cards.count(),9);
+  await mural.getByRole("searchbox").fill("nieve");
+  assert.equal(await cards.count(),1);
+  await mural.getByRole("button",{name:"Dejar un homenaje a Nieve"}).click();
+  await page.reload();
+  const heart=mural.getByRole("button",{name:"Dejar un homenaje a Nieve"});
+  await heart.and(mural.locator('[aria-pressed="true"]')).waitFor();
+  await heart.click();
+  assert.equal(await heart.getAttribute("aria-pressed"),"false");
+  console.log("PASS mural: 12 initial, 19 unique images, species, search and persistent heart");
   await page.goto("/memoriales");
   await page.getByRole("searchbox").fill("milo");
   await page.getByLabel("Especie").selectOption("gato");
@@ -66,6 +86,8 @@ try{
   const memorial=page.url().split("?")[0];
   await page.locator(".memorial-cover img").waitFor();
   assert((await page.locator(".memorial-cover img").getAttribute("src")).startsWith("blob:"));
+  await page.goto("/");
+  await mural.getByRole("link",{name:"Ver memorial de Nube Local"}).waitFor();
   await page.goto("/dashboard");
   await page.getByRole("button",{name:"Cerrar sesión"}).click();
   await page.waitForURL(new URL("/",baseURL).href);
@@ -86,8 +108,12 @@ try{
   await next();await next();
   await page.getByLabel("Dedicatoria").fill("Dedicatoria actualizada.");
   await next();
+  await page.getByLabel("Visibilidad en este navegador").selectOption("private");
   await page.getByRole("button",{name:"Guardar y ver"}).click();
   await page.getByText("Dedicatoria actualizada.",{exact:true}).waitFor();
+  await page.goto("/");
+  await mural.getByRole("searchbox").fill("Nube Local");
+  await mural.getByRole("heading",{name:"No encontramos homenajes"}).waitFor();
   await page.goto("/admin");
   await heading("Acceso de administración").waitFor();
   await page.goto("/iniciar-sesion");

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { saveMemorial } from "../../lib/actions";
+import {species} from "../../lib/content";
 import type { Memorial } from "../../lib/db";
 import { Photo } from "../ui-photo";
 
@@ -69,7 +70,7 @@ export default function Wizard({pet,limit}:{pet:Memorial;limit:number}) {
   },[watch,pet.state]);
   return <div className="stack-lg"><ol className="steps" aria-label="Pasos">{steps.map((label,i)=><li className={step===i?"active":""} key={label} aria-current={step===i?"step":undefined}>{i+1}. {label}</li>)}</ol>
     <form className="panel stack" onSubmit={event=>event.preventDefault()}>
-      <div hidden={step!==0}><div className="stack"><h2>Tu compañero</h2><label>Nombre<input maxLength={80} {...register("name")}/></label><label>Especie<select {...register("species")}><option value="perro">Perro</option><option value="gato">Gato</option><option value="otra">Otra mascota</option></select></label><div className="grid two"><label>Nacimiento (opcional)<input type="date" {...register("born")}/></label><label>Fallecimiento (opcional)<input type="date" {...register("died")}/></label></div></div></div>
+      <div hidden={step!==0}><div className="stack"><h2>Tu compañero</h2><label>Nombre<input maxLength={80} {...register("name")}/></label><label>Especie<select {...register("species")}>{Object.entries(species).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label><div className="grid two"><label>Nacimiento (opcional)<input type="date" {...register("born")}/></label><label>Fallecimiento (opcional)<input type="date" {...register("died")}/></label></div></div></div>
       <div hidden={step!==1}><div className="stack"><h2>Sus recuerdos</h2><p>La primera fotografía será la portada. Tu plan permite {limit}. Los videos estarán disponibles en una versión posterior.</p><label>Agregar fotografías<input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={busy||photos.length+files.length>=limit} onChange={event=>{
         const incoming=Array.from(event.currentTarget.files??[]);
         event.currentTarget.value="";

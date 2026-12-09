@@ -25,7 +25,7 @@ export function DemoShell({children}:{children:React.ReactNode}) {
     try {setState(writeDemo(change));setError("");return true;}
     catch (error) {setError(error instanceof Error?error.message:"No pudimos guardar en este navegador.");return false;}
   },[]);
-  return <DemoContext.Provider value={{state,ready,update}}><Shell demo user={Boolean(current(state))}>{error&&<p role="alert" className="shell notice">{error}</p>}{children}</Shell></DemoContext.Provider>;
+  return <DemoContext.Provider value={{state,ready,update}}><Shell user={Boolean(current(state))}>{error&&<p role="alert" className="shell notice">{error}</p>}{children}</Shell></DemoContext.Provider>;
 }
 
 export function BrowserPhoto({source,...props}:{source?:string;alt:string;className?:string;eager?:boolean}) {

@@ -7,8 +7,8 @@ export default async function Gallery({searchParams}:{searchParams:Promise<{q?:s
   const params=await searchParams;
   const q=typeof params.q==="string"?params.q.trim().slice(0,80):"";
   const filter=typeof params.especie==="string"&&Object.hasOwn(species,params.especie)?params.especie:"";
-  const clause = " FROM memorials WHERE state='published' AND visibility='public' AND instr(lower(name),lower(?))>0 AND (?='' OR species=?)";
-  const binds=[q,filter,filter];
+  const clause = " FROM memorials WHERE state='published' AND visibility='public' AND instr(lower(name),lower(?))>0 AND (?='' OR species=? OR (?='otra' AND species NOT IN ('perro','gato')))";
+  const binds=[q,filter,filter,filter];
   const size=9;
   const total=(db().prepare("SELECT count(*) AS n"+clause).get(...binds) as {n:number}).n;
   const pages=Math.max(1,Math.ceil(total/size));

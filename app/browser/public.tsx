@@ -2,6 +2,8 @@
 import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {useState} from "react";
+import { Mural } from "../mural";
+import { matchesSpecies } from "../../lib/mural";
 import { HomeView } from "../home";
 import { Card, Heading, Notice, PlanCards } from "../ui";
 import { species } from "../../lib/content";
@@ -28,13 +30,13 @@ export function DemoPlans({selected}:{selected?:string}){
 
 export function DemoHome() {
   const {state}=useDemo();
-  return <HomeView pets={state.pets.filter(p=>p.owner===null&&p.state==="published")} plans={<DemoPlans/>}/>;
+  return <HomeView mural={<Mural browser pets={state.pets.filter(p=>p.state==="published"&&p.visibility==="public").map(p=>({...p,author:state.people.find(person=>person.id===p.owner)?.name}))}/>} plans={<DemoPlans/>}/>;
 }
 
 export function DemoGallery({query,filter}:{query:string;filter:string}) {
   const {state}=useDemo();
   const [page,setPage]=useState(1);
-  const hits=state.pets.filter(p=>p.state==="published"&&p.visibility==="public"&&(!filter||p.species===filter)&&p.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())).sort((a,b)=>(b.published||"").localeCompare(a.published||""));
+  const hits=state.pets.filter(p=>p.state==="published"&&p.visibility==="public"&&matchesSpecies(p.species,filter)&&p.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())).sort((a,b)=>(b.published||"").localeCompare(a.published||""));
   const pages=Math.max(1,Math.ceil(hits.length/9));
   const position=Math.min(page,pages);
   return <section className="shell section"><Heading title="Explorar memoriales" description="Cada historia guarda una forma distinta de querer."/>
@@ -48,12 +50,12 @@ export function DemoMemorial({slug,published}:{slug:string;published:boolean}) {
   const [sent,setSent]=useState(false);
   const user=current(state);
   const pet=state.pets.find(p=>p.slug===slug&&readable(p,user));
-  if (!pet) return <section className="shell section narrow"><Heading title={ready?"Memorial no disponible":"Cargando memorial"}/>{ready&&<p>Los memoriales nuevos se guardan en el navegador donde se crearon. También podés explorar los homenajes de ejemplo.</p>}<Link className="button outline" href="/memoriales">Explorar memoriales</Link></section>;
+  if (!pet) return <section className="shell section narrow"><Heading title={ready?"Memorial no disponible":"Cargando memorial"}/>{ready&&<p>Los memoriales nuevos se guardan en el navegador donde se crearon. </p>}<Link className="button outline" href="/memoriales">Explorar memoriales</Link></section>;
   const photos=JSON.parse(pet.photos) as string[];
   const messages=state.messages.filter(m=>m.memorial===pet.id&&m.state==="approved");
   const format=(date:string)=>date?new Intl.DateTimeFormat("es-PY",{dateStyle:"long",timeZone:"UTC"}).format(new Date(date+"T00:00:00Z")):"";
   return <article className="shell section"><Link className="text-link" href="/memoriales">← Volver a memoriales</Link>
-    <div className="memorial-intro"><p className="tag">{pet.owner?"En memoria de":"Memorial de ejemplo"} · {species[pet.species]}</p><h1>{pet.name||"Memorial en preparación"}</h1><p>{[format(pet.born),format(pet.died)].filter(Boolean).join(" — ")}</p></div>
+    <div className="memorial-intro"><p className="tag">{"En memoria de"} · {species[pet.species]}</p><h1>{pet.name||"Memorial en preparación"}</h1><p>{(pet.id.startsWith("tributo-")?[pet.born.slice(0,4),pet.died.slice(0,4)]:[format(pet.born),format(pet.died)]).filter(Boolean).join(" — ")}</p>{pet.owner===null&&<small>Homenaje ficticio</small>}</div>
     {photos[0]&&<div className="memorial-cover"><BrowserPhoto source={photos[0]} alt={pet.name} eager/></div>}
     <div className="memorial-copy narrow" style={{marginInline:"auto"}}>
       {published&&user?.id===pet.owner&&<Notice message="Tu memorial se guardó en este navegador."/>}

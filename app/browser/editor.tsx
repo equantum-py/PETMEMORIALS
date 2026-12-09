@@ -2,6 +2,7 @@
 import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {useState} from "react";
+import {species} from "../../lib/content";
 import type { Memorial } from "../../lib/models";
 import {addPhoto,calendarDay,current,ownPet,removePhoto,requireDemo,slugFor} from "../../lib/browser/store";
 import {Heading,Notice} from "../ui";
@@ -69,7 +70,7 @@ function Editor({pet,limit}:{pet:Memorial;limit:number}) {
   <form className="panel stack" onSubmit={event=>event.preventDefault()} onBlur={event=>{
     if(event.target.matches("input:not([type=file]),textarea,select")&&pet.state==="draft"&&!busy)save(data,false,true);
   }}>
-    {step===0&&<><h2>Tu compañero</h2><label>Nombre<input value={data.name} maxLength={80} onChange={e=>field("name",e.target.value)}/></label><label>Especie<select value={data.species} onChange={e=>field("species",e.target.value)}><option value="perro">Perro</option><option value="gato">Gato</option><option value="otra">Otra mascota</option></select></label><div className="grid two"><label>Nacimiento (opcional)<input type="date" value={data.born} onChange={e=>field("born",e.target.value)}/></label><label>Fallecimiento (opcional)<input type="date" value={data.died} onChange={e=>field("died",e.target.value)}/></label></div></>}
+    {step===0&&<><h2>Tu compañero</h2><label>Nombre<input value={data.name} maxLength={80} onChange={e=>field("name",e.target.value)}/></label><label>Especie<select value={data.species} onChange={e=>field("species",e.target.value)}>{Object.entries(species).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label><div className="grid two"><label>Nacimiento (opcional)<input type="date" value={data.born} onChange={e=>field("born",e.target.value)}/></label><label>Fallecimiento (opcional)<input type="date" value={data.died} onChange={e=>field("died",e.target.value)}/></label></div></>}
     {step===1&&<><h2>Sus recuerdos</h2><p>Tu plan permite {limit} fotos. La primera se usa como portada.</p><label>Agregar fotografías<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy||photos.length>=limit} multiple onChange={async event=>{
       const incoming=Array.from(event.currentTarget.files||[]);
       event.currentTarget.value="";

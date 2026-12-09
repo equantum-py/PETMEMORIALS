@@ -25,7 +25,7 @@ export default async function Page({params,searchParams}:{params:Promise<{slug:s
   const photos=JSON.parse(pet.photos) as string[];
   const messages=db().prepare("SELECT id,name,body,created FROM messages WHERE memorial=? AND state='approved' ORDER BY created DESC LIMIT 100").all(pet.id) as Message[];
   const format=(date:string)=>date?new Intl.DateTimeFormat("es-PY",{dateStyle:"long",timeZone:"UTC"}).format(new Date(date+"T00:00:00Z")):"";
-  return <article className="shell section"><Link href="/memoriales" className="text-link">← Volver a memoriales</Link><div className="memorial-intro"><p className="tag">{pet.owner===null?"Memorial de ejemplo":"En memoria de"}</p><h1>{pet.name||"Memorial en preparación"}</h1><p>{[format(pet.born),format(pet.died)].filter(Boolean).join(" — ")}</p></div>
+  return <article className="shell section"><Link href="/memoriales" className="text-link">← Volver a memoriales</Link><div className="memorial-intro"><p className="tag">{"En memoria de"}</p><h1>{pet.name||"Memorial en preparación"}</h1><p>{(pet.id.startsWith("tributo-")?[pet.born.slice(0,4),pet.died.slice(0,4)]:[format(pet.born),format(pet.died)]).filter(Boolean).join(" — ")}</p>{pet.owner===null&&<small>Homenaje ficticio</small>}</div>
     {photos[0]&&<div className="memorial-cover"><Photo src={photos[0]} alt={pet.name} eager/></div>}
     <div className="memorial-copy narrow" style={{marginInline:"auto"}}><Notice message={publicado==="1"&&user?.id===pet.owner?"Tu memorial se guardó y está publicado con la visibilidad que elegiste.":aviso}/>{pet.state!=="published"&&<Notice message={"Estado del memorial: "+({draft:"borrador",archived:"archivado",hidden:"oculto"}[pet.state]||pet.state)}/>}
       {pet.dedication&&<blockquote>{pet.dedication}</blockquote>}

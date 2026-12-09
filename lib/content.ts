@@ -1,4 +1,4 @@
-export const species = { perro: "Perro", gato: "Gato", otra: "Otra mascota" };
+export const species = { perro: "Perro", gato: "Gato", otra: "Otra mascota", conejo: "Conejo", ave: "Ave", hamster: "Hámster" };
 export const photos = {
   hero: "/photos/hero.webp",
   luna: "/photos/luna.webp",
@@ -16,6 +16,6 @@ export const faq = [
   ["¿Cuántas fotos puedo agregar?", "El límite depende del plan. La opción Free incluye una fotografía y las opciones Premium permiten agregar más. Los videos todavía no están disponibles."],
   ["¿Cómo funcionan los mensajes?", "Podés habilitarlos en cada homenaje. Los mensajes aparecen después de tu aprobación."],
   ["¿Puedo modificar o eliminar un memorial?", "Sí. Desde tu panel podés editar los recuerdos, cambiar la visibilidad, archivar o eliminar el memorial."],
-  ["¿Los planes tienen algún costo en la demo?", "La selección de planes es de prueba y no genera cargos."],
-  ["¿Cuánto tiempo permanece publicado?", "En la demo, el memorial permanece mientras se conserven los datos del entorno de prueba. La política comercial de permanencia está pendiente."],
+  ["¿Cómo se activan los planes?", "La selección de planes es de prueba y no genera cargos."],
+  ["¿Cuánto tiempo permanece publicado?", "Los homenajes nuevos se conservan mientras estén disponibles los datos del navegador o de la instalación local donde se crearon."],
 ];

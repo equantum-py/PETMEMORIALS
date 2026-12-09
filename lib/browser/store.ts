@@ -1,18 +1,23 @@
 import type { Memorial, Message, Plan } from "../models";
 import fixture from "./seed.json";
+import { tributeFixtures } from "../mural";
 
 export type Person = {id:string;name:string;email:string;plan:string;role:"owner"|"admin";suspended?:boolean};
 export type DemoState = {
   pets:Memorial[]; plans:Plan[]; messages:Message[]; people:Person[];
-  session:string|null; orders:{id:string;owner:string;plan:string}[];
+  muralVersion?: number; session:string|null; orders:{id:string;owner:string;plan:string}[];
 };
 const admin:Person={id:"admin-demo",name:"Administración demo",email:"admin@example.test",plan:"free",role:"admin"};
-export const initial:DemoState={...fixture,people:[admin],session:null,orders:[]};
+export const initial:DemoState={...fixture,pets:[...fixture.pets,...tributeFixtures],muralVersion:2,people:[admin],session:null,orders:[]};
 export const storageKey="petmemorials.browser.v1";
 
 export function readDemo() {
   const raw=localStorage.getItem(storageKey);
-  return raw ? JSON.parse(raw) as DemoState : initial;
+  if (!raw) return initial;
+  const saved=JSON.parse(raw) as DemoState;
+  if (saved.muralVersion === 2) return saved;
+  const slugs=new Set(saved.pets.map(pet=>pet.slug));
+  return {...saved,muralVersion:2,pets:[...saved.pets,...tributeFixtures.filter(pet=>!slugs.has(pet.slug))]};
 }
 
 export function writeDemo(update:(state:DemoState)=>void) {

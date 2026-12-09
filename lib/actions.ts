@@ -116,7 +116,7 @@ export async function selectPlan(form: FormData) {
 }
 
 const memorialSchema = z.object({
-  name: z.string().max(80), species: z.enum(["perro","gato","otra"]),
+  name: z.string().max(80), species: z.enum(["perro","gato","otra","conejo","ave","hamster"]),
   born: z.union([z.literal(""),z.iso.date()]), died: z.union([z.literal(""),z.iso.date()]),
   title: z.string().max(140), story: z.string().max(8000), dedication: z.string().max(1000),
   favorite: z.string().max(2000), visibility: z.enum(["public","private","unlisted"]),
