@@ -225,3 +225,28 @@ input[type=checkbox] { width: 18px; min-height: 18px; accent-color: var(--green)
   html { scroll-behavior: auto; }
   .button { transition: none; }
 }
+
+/* Jardín eterno: photographic album, consistent grid and quiet memorial details. */
+.hero {padding-block:clamp(24px,4vw,56px);}
+.garden-eyebrow {font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700;}
+.hero .garden-album {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:transparent;overflow:visible;}
+.garden-album figure {margin:0;padding:8px 8px 10px;background:#fffdf9;border:1px solid #e0d5c5;border-radius:4px;box-shadow:0 4px 12px #493c2510;min-width:0;}
+.garden-album .garden-main {grid-column:1/-1;}
+.hero .garden-album img {aspect-ratio:2.65;object-fit:cover;object-position:center 40%;border-radius:2px;}
+.hero .garden-album .garden-main img {aspect-ratio:2.7;}
+.garden-album figcaption {font:600 1rem/1.3 var(--serif);text-align:center;color:var(--green);padding-top:6px;}
+.mural {background:#e7ece2;}
+.mural-heading h2 {letter-spacing:-.025em;}
+.mural-card {border:1px solid #d9d0bf;border-radius:5px;padding:10px;background:#fffdf9;box-shadow:0 4px 12px #493c250b;}
+.mural-image {border-radius:2px;}
+.mural-body {padding:14px 4px 4px;}
+.mural-body h3 {text-align:center;}
+.mural-body h3 a {justify-content:center;}
+.mural-meta {text-align:center;}
+.mural-dedication {font-style:italic;}
+.mural-credit {border-top:1px solid #e4d8c5;}
+.mural-heart {border-radius:50%;color:#795740;}
+.memorial-cover {border:10px solid #fffdf9;box-shadow:0 0 0 1px #d9d0bf,0 8px 24px #493c2510;border-radius:4px;aspect-ratio:auto;}
+.memorial-cover img {height:auto;max-height:620px;object-fit:contain;}
+.memorial-copy blockquote {border-block:1px solid #d9d0bf;padding:24px 12px;text-align:center;}
+@media(max-width:767px){.hero .garden-album {gap:8px;}.hero .garden-album .garden-main img {aspect-ratio:2.4;}.garden-album figcaption {font-size:.875rem;}.mural-card {padding:6px;}.mural-body {padding:10px 3px 3px;}.memorial-cover {border-width:6px;}}
