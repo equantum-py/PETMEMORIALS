@@ -250,3 +250,41 @@ input[type=checkbox] { width: 18px; min-height: 18px; accent-color: var(--green)
 .memorial-cover img {height:auto;max-height:620px;object-fit:contain;}
 .memorial-copy blockquote {border-block:1px solid #d9d0bf;padding:24px 12px;text-align:center;}
 @media(max-width:767px){.hero .garden-album {gap:8px;}.hero .garden-album .garden-main img {aspect-ratio:2.4;}.garden-album figcaption {font-size:.875rem;}.mural-card {padding:6px;}.mural-body {padding:10px 3px 3px;}.memorial-cover {border-width:6px;}}
+
+/* Sanctuary editorial composition */
+.sanctuary-hero {padding-block:clamp(32px,5vw,80px);}
+.sanctuary-hero .hero-copy {gap:20px;}
+.sanctuary-hero h1 {font-size:clamp(3rem,6.2vw,6.5rem);line-height:.98;letter-spacing:-.055em;}
+.sanctuary-hero h1 em {display:block;color:#63765d;}
+.sanctuary-hero .garden-eyebrow {color:#795740;letter-spacing:.18em;}
+.sanctuary-hero .garden-album {position:relative;grid-template-columns:1fr 1fr;gap:16px;padding:18px 12px 12px;background:#e7e9dc;border-radius:48% 48% 12% 12% / 35% 35% 12% 12%;}
+.sanctuary-hero .garden-album figure {position:relative;z-index:1;padding:7px 7px 10px;box-shadow:0 8px 20px #263d321a;}
+.sanctuary-hero .garden-album .garden-main {width:84%;justify-self:center;border-radius:48% 48% 5px 5px;overflow:hidden;transform:rotate(-3deg);}
+.sanctuary-hero .garden-album .garden-main img {aspect-ratio:1.55;object-position:center;border-radius:48% 48% 2px 2px;}
+.sanctuary-hero .garden-album figure:nth-of-type(2) {transform:rotate(-5deg);}
+.sanctuary-hero .garden-album figure:nth-of-type(3) {transform:rotate(4deg);}
+.sanctuary-hero .garden-album figure:not(.garden-main) img {aspect-ratio:1.8;object-position:center 30%;}
+.garden-orbit {position:absolute;right:1%;top:7%;z-index:2;display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:#e9d9c2;color:#795740;border:1px solid #b69a68;transform:rotate(15deg);}
+.sanctuary-note {display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 20px;background:#ede4d8;color:#594a39;text-align:center;}
+.sanctuary-note p {font:italic 600 clamp(1.1rem,2vw,1.5rem)/1.4 var(--serif);}
+.mural {background:#edf0e7;}
+.mural-heading {text-align:center;margin-bottom:24px;}
+.mural-heading h2 {font-size:clamp(2.2rem,4vw,3.7rem);}
+.mural-card {padding:12px;border-radius:100px 100px 8px 8px / 70px 70px 8px 8px;box-shadow:none;background:#fffdf9;}
+.mural-image {aspect-ratio:1.12;border-radius:100px 100px 3px 3px / 65px 65px 3px 3px;}
+.mural-body h3 {font-weight:600;}
+.mural-body h3 a svg {display:none;}
+.mural-dedication {font-family:var(--serif);font-size:1.05rem;line-height:1.45;height:4.35em;text-align:center;}
+.mural-credit {padding-top:10px;}
+.mural-heart {color:#795740;background:#f7f0e6;}
+.sanctuary-steps .section-top {justify-content:center;text-align:center;}
+.sanctuary-steps .step {border:0;box-shadow:none;background:transparent;text-align:center;position:relative;}
+.sanctuary-steps .step-mark {justify-content:center;position:relative;}
+.sanctuary-steps .icon-box {border-radius:50%;width:64px;height:64px;background:#e2e8db;border:1px solid #b8c4af;}
+.sanctuary-steps .step-number {position:absolute;left:calc(50% + 22px);top:0;background:#ede4d8;border-radius:50%;padding:5px;}
+.sanctuary-plans .plan {border:1px solid #d9cbb7;border-radius:24px 24px 8px 8px;box-shadow:none;padding:24px;}
+.sanctuary-plans .plan-premium {background:#e9eee3;}
+.sanctuary-plans .plan-plus {background:#f4e9df;}
+.site-header .brand-icon {border-radius:50%;}
+@media(min-width:768px){.sanctuary-steps .step:not(:last-child)::after {content:"";position:absolute;top:56px;left:calc(50% + 44px);width:calc(100% - 64px);border-top:1px dashed #b69a68;pointer-events:none;}}
+@media(max-width:767px){.sanctuary-hero .hero-copy {gap:12px;text-align:center;justify-items:center;}.sanctuary-hero .hero-copy p {max-width:34ch;}.sanctuary-hero .actions {width:100%;justify-content:center;}.sanctuary-hero .garden-album {max-width:460px;justify-self:center;gap:8px;padding:10px;}.garden-orbit {width:48px;height:48px;}.garden-orbit svg {width:25px;}.mural-card {padding:7px;border-radius:60px 60px 6px 6px / 45px 45px 6px 6px;}.mural-image {border-radius:55px 55px 3px 3px / 40px 40px 3px 3px;}.mural-dedication {font-size:.9rem;}.mural-heading {margin-bottom:12px;}.sanctuary-steps .step {padding:12px;}.sanctuary-plans .plan {padding:18px;}}
