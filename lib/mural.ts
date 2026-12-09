@@ -15,3 +15,29 @@ export const tributeFixtures:Tribute[]=fixtures.map(([slug,name,species,born,die
 export function matchesSpecies(species:string,filter:string) {
   return !filter || (filter==="otra" ? !["perro","gato"].includes(species) : species===filter);
 }
+
+const normalizeName = (name:string) => name.normalize("NFD").replace(/\p{Diacritic}/gu,"").toLocaleLowerCase();
+
+export function matchesTribute(pet:Tribute,query:string,filter:string) {
+  return matchesSpecies(pet.species,filter) && normalizeName(pet.name).includes(normalizeName(query.trim()));
+}
+
+function publicationTime(value:string|null) {
+  if(!value) return 0;
+  const timestamp=Date.parse(value.includes(" ")?value.replace(" ","T")+"Z":value);
+  return Number.isFinite(timestamp)?timestamp:0;
+}
+
+export function publicTributes(pets:readonly Tribute[]) {
+  const seenIds = new Set<string>();
+  const seenSlugs = new Set<string>();
+  return pets
+    .filter(pet=>pet.state==="published"&&pet.visibility==="public")
+    .sort((a,b)=>publicationTime(b.published)-publicationTime(a.published)||a.id.localeCompare(b.id))
+    .filter(pet=>{
+      if(seenIds.has(pet.id)||seenSlugs.has(pet.slug))return false;
+      seenIds.add(pet.id);
+      seenSlugs.add(pet.slug);
+      return true;
+    });
+}

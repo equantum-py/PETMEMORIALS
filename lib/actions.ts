@@ -175,6 +175,7 @@ export async function saveMemorial(form: FormData): Promise<{ error?: string; ph
       return {error:"El memorial o tu plan cambió. Volvé a abrir el editor y probá de nuevo."};
     }
     await Promise.allSettled(existing.filter(photo => photo.startsWith("/media/" + id + "/") && !keep.includes(photo)).map(photo => unlink(resolve(folder,photo.split("/").at(-1)!))));
+    revalidatePath("/");
     revalidatePath("/memoriales");
     return {photos,slug:publish ? byId(id)?.slug : undefined};
   } catch {
@@ -240,6 +241,8 @@ export async function manage(form: FormData) {
       await rm(resolve(root,"media",id),{force:true,recursive:true});
     }
   }
+  revalidatePath("/");
+  revalidatePath("/memoriales");
   revalidatePath("/dashboard");
 }
 
@@ -280,5 +283,7 @@ export async function adminAction(form: FormData) {
     }
     if (changed) db().prepare("INSERT INTO audit(id,actor,action,subject) VALUES (?,?,?,?)").run(randomUUID(),user.id,task,id);
   });
+  revalidatePath("/");
+  revalidatePath("/memoriales");
   revalidatePath("/admin");
 }

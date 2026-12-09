@@ -5,11 +5,11 @@ import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {useState} from "react";
 import { Mural } from "../mural";
-import { matchesSpecies } from "../../lib/mural";
+import { matchesTribute, publicTributes } from "../../lib/mural";
 import { HomeView } from "../home";
 import { Card, Heading, Notice, PlanCards } from "../ui";
 import { species } from "../../lib/content";
-import { current,requireDemo,readable } from "../../lib/browser/store";
+import { current,requireDemo,readable,type DemoState } from "../../lib/browser/store";
 import { BrowserPhoto,useDemo } from "./provider";
 
 export function DemoPlans({selected}:{selected?:string}){
@@ -30,15 +30,20 @@ export function DemoPlans({selected}:{selected?:string}){
   return <PlanCards plans={state.plans.filter(p=>p.active)} selected={selected} choose={plan=><button type="button" className={plan.id==="free"?"button":"button outline"} onClick={()=>choose(plan.id)}>{plan.id==="free"?"Continuar gratis":"Elegir "+plan.name}</button>}/>;
 }
 
+function loadBrowserTributes(state:DemoState) {
+  const names=new Map(state.people.map(person=>[person.id,person.name]));
+  return publicTributes(state.pets).map(pet=>({...pet,author:pet.owner?names.get(pet.owner):undefined}));
+}
+
 export function DemoHome() {
   const {state}=useDemo();
-  return <HomeView mural={<Mural browser pets={state.pets.filter(p=>p.state==="published"&&p.visibility==="public").map(p=>({...p,author:state.people.find(person=>person.id===p.owner)?.name}))}/>} plans={<DemoPlans/>}/>;
+  return <HomeView mural={<Mural browser pets={loadBrowserTributes(state)}/>} plans={<DemoPlans/>}/>;
 }
 
 export function DemoGallery({query,filter}:{query:string;filter:string}) {
   const {state}=useDemo();
   const [page,setPage]=useState(1);
-  const hits=state.pets.filter(p=>p.state==="published"&&p.visibility==="public"&&matchesSpecies(p.species,filter)&&p.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())).sort((a,b)=>(b.published||"").localeCompare(a.published||""));
+  const hits=loadBrowserTributes(state).filter(pet=>matchesTribute(pet,query,filter));
   const pages=Math.max(1,Math.ceil(hits.length/9));
   const position=Math.min(page,pages);
   return <section className="shell section"><Heading title="Explorar memoriales" description="Cada historia guarda una forma distinta de querer."/>
@@ -75,7 +80,10 @@ export function DemoMemorial({slug,published}:{slug:string;published:boolean}) {
     <div className="memorial-intro"><p className="tag">{"En memoria de"} · {species[pet.species]}</p><h1>{pet.name||"Memorial en preparación"}</h1><p>{(pet.id.startsWith("tributo-")?[pet.born.slice(0,4),pet.died.slice(0,4)]:[format(pet.born),format(pet.died)]).filter(Boolean).join(" — ")}</p>{pet.owner===null&&<small>Homenaje ficticio</small>}</div>
     {photos[0]&&<div className="memorial-cover"><BrowserPhoto source={photos[0]} alt={pet.name} eager/></div>}
     <div className="memorial-copy narrow" style={{marginInline:"auto"}}>
-      {published&&user?.id===pet.owner&&<Notice message="Tu memorial se guardó en este navegador."/>}
+      {published&&user?.id===pet.owner&&<div className="stack">
+        <Notice message={pet.visibility==="public"?"Tu memorial ya aparece en el Mural de recuerdos de este navegador.":pet.visibility==="unlisted"?"Tu memorial no listado se guardó. Podés abrirlo desde su enlace en este navegador.":"Tu memorial privado se guardó y solo se muestra a tu cuenta y administración."}/>
+        {pet.visibility==="public"&&<Link href="/#mural" className="text-link">Ver en el mural</Link>}
+      </div>}
       {pet.dedication&&<blockquote>{pet.dedication}</blockquote>}
       {pet.story&&<section><h2>{pet.title}</h2><p>{pet.story}</p></section>}
       {photos.length>1&&<section><h2>Álbum de recuerdos</h2><div className="grid two">{photos.slice(1).map(photo=><BrowserPhoto key={photo} className="gallery-photo" source={photo} alt={"Recuerdo de "+pet.name}/>)}</div></section>}

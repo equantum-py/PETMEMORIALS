@@ -63,6 +63,8 @@ try{
   await heading("Tu compañero").waitFor();
   const editor=page.url();
   await page.getByLabel("Nombre",{exact:true}).fill("Nube Local");
+  await page.getByLabel(/Nacimiento/).fill("2018-01-01");
+  await page.getByLabel(/Fallecimiento/).fill("2025-01-01");
   const next=()=>page.getByRole("button",{name:"Continuar",exact:true}).click();
   await next();
   await page.getByLabel("Agregar fotografías").setInputFiles({
@@ -81,14 +83,31 @@ try{
   await page.getByLabel("Dedicatoria").fill("Recordamos tus paseos.");
   await next();
   await page.getByLabel("Visibilidad en este navegador").selectOption("public");
+  const homeTab=await context.newPage();
+  await homeTab.goto("/");
+  const firstTribute=homeTab.locator(".mural-card").first();
+  assert.equal(await firstTribute.getByRole("link",{name:"Ver memorial de Nube Local"}).count(),0);
   await page.getByRole("button",{name:"Confirmar y publicar"}).click();
   await heading("Nube Local").waitFor();
   await page.waitForURL("**/memorial/**?publicado=1");
   const memorial=page.url().split("?")[0];
   await page.locator(".memorial-cover img").waitFor();
   assert((await page.locator(".memorial-cover img").getAttribute("src")).startsWith("blob:"));
-  await page.goto("/");
+  await page.getByRole("link",{name:"Ver en el mural"}).click();
   await mural.getByRole("link",{name:"Ver memorial de Nube Local"}).waitFor();
+  await firstTribute.getByRole("link",{name:"Ver memorial de Nube Local"}).waitFor();
+  for(const width of [390,1440]){
+    await homeTab.setViewportSize({width,height:850});
+    await homeTab.reload();
+    await firstTribute.getByRole("link",{name:"Ver memorial de Nube Local"}).waitFor();
+    await firstTribute.getByText("Familia de prueba",{exact:true}).waitFor();
+    await firstTribute.getByText("2018–2025",{exact:true}).waitFor();
+    await firstTribute.getByText("Recordamos tus paseos.",{exact:true}).waitFor();
+    await firstTribute.locator('img[src^="blob:"]').waitFor();
+    assert.equal(await homeTab.getByRole("link",{name:"Ver memorial de Nube Local"}).count(),1);
+  }
+  await page.goto("/memoriales");
+  await page.locator(".pet-card").first().getByRole("heading",{name:"Nube Local",exact:true}).waitFor();
   await page.goto(memorial);
   // Preserve a previously saved message without ownership metadata, along with the existing photo and profile.
   await page.evaluate(()=>{
@@ -136,6 +155,17 @@ try{
   await next();await next();
   await page.getByLabel("Dedicatoria").fill("Dedicatoria actualizada.");
   await next();
+  await page.getByRole("button",{name:"Guardar y ver"}).click();
+  await firstTribute.getByText("Dedicatoria actualizada.",{exact:true}).waitFor();
+  await page.waitForURL("**/memorial/**?publicado=1");
+  await page.goto(editor);
+  await next();await next();await next();
+  await page.getByLabel("Visibilidad en este navegador").selectOption("unlisted");
+  await page.getByRole("button",{name:"Guardar y ver"}).click();
+  await page.getByText(/Tu memorial no listado se guardó/).waitFor();
+  await homeTab.getByRole("link",{name:"Ver memorial de Nube Local"}).waitFor({state:"detached"});
+  await page.goto(editor);
+  await next();await next();await next();
   await page.getByLabel("Visibilidad en este navegador").selectOption("private");
   await page.getByRole("button",{name:"Guardar y ver"}).click();
   await page.getByText("Dedicatoria actualizada.",{exact:true}).waitFor();
@@ -153,6 +183,27 @@ try{
   const separate=await isolated.newPage();
   await separate.goto(memorial);
   await separate.getByRole("heading",{name:"Memorial no disponible",exact:true}).waitFor();
+  // Simulate duplicates and old public records that were archived or left as drafts.
+  await homeTab.evaluate(()=>{
+    const key="petmemorials.browser.v1";
+    const saved=JSON.parse(localStorage.getItem(key));
+    const luna=saved.pets.find(pet=>pet.slug==="luna");
+    saved.pets.push({...luna},{...luna,id:"duplicate-luna",published:"2020-01-01"});
+    saved.pets.push({...luna,id:"archived-test",slug:"archived-test",name:"Archivo de prueba",state:"archived"});
+    saved.pets.push({...luna,id:"draft-test",slug:"draft-test",name:"Borrador de prueba",state:"draft"});
+    localStorage.setItem(key,JSON.stringify(saved));
+  });
+  await homeTab.reload();
+  assert.equal(await homeTab.getByRole("link",{name:"Ver memorial de Luna"}).count(),1);
+  for(const name of ["Archivo de prueba","Borrador de prueba"]){
+    await homeTab.getByRole("searchbox").fill(name);
+    await homeTab.getByRole("heading",{name:"No encontramos homenajes"}).waitFor();
+    await page.goto("/memoriales?q="+encodeURIComponent(name));
+    await heading("No encontramos memoriales").waitFor();
+  }
+  await page.goto("/memoriales?q=Luna");
+  assert.equal(await page.locator(".pet-card").count(),1);
+  console.log("PASS Home and Explore: newest first, publication, editing, photo/author/dates, reload, visibility and deduplication");
   assert.deepEqual(errors,[]);
   console.log("PASS search/filter, owner login, plans, draft, IndexedDB photo, publish, edit, guest message, approval, admin, browser isolation and console");
 }finally{await browser.close();}

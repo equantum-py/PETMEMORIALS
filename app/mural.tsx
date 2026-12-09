@@ -4,14 +4,13 @@ import Link from "next/link";
 import { ArrowUpRight, Heart, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { species } from "../lib/content";
-import { fixtureAuthors, matchesSpecies, type Tribute } from "../lib/mural";
+import { fixtureAuthors, matchesTribute, type Tribute } from "../lib/mural";
 import { BrowserPhoto } from "./browser/provider";
 import { Photo } from "./ui-photo";
 
 const filters = [["","Todos"],["perro","Perros"],["gato","Gatos"],["otra","Otras mascotas"]];
 const batchSize = 12;
 const reactionKey = "petmemorials.tributes.v1";
-const normalize = (name:string) => name.normalize("NFD").replace(/\p{Diacritic}/gu,"").toLocaleLowerCase();
 
 function loadReactions(): string[] {
   const values:unknown = JSON.parse(localStorage.getItem(reactionKey) || "[]");
@@ -30,9 +29,7 @@ export function Mural({pets,browser=false}:{pets:Tribute[];browser?:boolean}) {
     window.addEventListener("storage",refresh);
     return ()=>window.removeEventListener("storage",refresh);
   },[]);
-  const matches=pets
-    .filter(pet=>pet.state==="published"&&pet.visibility==="public"&&matchesSpecies(pet.species,filter)&&normalize(pet.name).includes(normalize(query.trim())))
-    .sort((a,b)=>Number(Boolean(b.owner))-Number(Boolean(a.owner))||(b.published||"").localeCompare(a.published||""));
+  const matches=pets.filter(pet=>matchesTribute(pet,query,filter));
   function honor(id:string) {
     let previous=honored;
     try {previous=loadReactions();} catch {}

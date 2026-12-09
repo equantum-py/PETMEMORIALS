@@ -18,8 +18,13 @@ export function DemoShell({children}:{children:React.ReactNode}) {
     };
     load();
     const sync=(event:StorageEvent)=>{if(event.key===storageKey||event.key===null)load();};
+    const restore=(event:PageTransitionEvent)=>{if(event.persisted)load();};
     window.addEventListener("storage",sync);
-    return ()=>window.removeEventListener("storage",sync);
+    window.addEventListener("pageshow",restore);
+    return ()=>{
+      window.removeEventListener("storage",sync);
+      window.removeEventListener("pageshow",restore);
+    };
   },[]);
   const update=useCallback((change:(state:DemoState)=>void)=>{
     try {setState(writeDemo(change));setError("");return true;}
