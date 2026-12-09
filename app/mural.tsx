@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Heart, Search } from "lucide-react";
+import { ArrowUpRight, PawPrint, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { species } from "../lib/content";
 import { fixtureAuthors, matchesTribute, type Tribute } from "../lib/mural";
@@ -9,7 +9,7 @@ import { BrowserPhoto } from "./browser/provider";
 import { Photo } from "./ui-photo";
 
 const filters = [["","Todos"],["perro","Perros"],["gato","Gatos"],["otra","Otras mascotas"]];
-const batchSize = 12;
+const batchSize = 8;
 const reactionKey = "petmemorials.tributes.v1";
 
 function loadReactions(): string[] {
@@ -57,10 +57,10 @@ export function Mural({pets,browser=false}:{pets:Tribute[];browser?:boolean}) {
           <div className="mural-body">
             <h3><Link href={"/memorial/"+pet.slug}><span>{pet.name}</span><ArrowUpRight size={15} aria-hidden="true"/></Link></h3>
             <div className="mural-meta"><span>{species[pet.species]||"Mascota"}</span>{years&&<span className="mural-years">{years}</span>}</div>
-            <p className="mural-dedication">{pet.dedication}</p>
+            <p className="mural-dedication">“{pet.dedication}”</p>
             <div className="mural-credit">
               <div><span>{author}</span>{pet.owner===null&&<small>Homenaje ficticio</small>}</div>
-              <button type="button" className="mural-heart" aria-label={"Dejar un homenaje a "+pet.name} aria-pressed={active} onClick={()=>honor(pet.id)}><Heart size={19} fill={active?"currentColor":"none"} aria-hidden="true"/></button>
+              <button type="button" className="mural-heart" title={active?"Retirar mi huella":"Dejar una huella"} aria-label={(active?"Retirar mi huella de ":"Dejar una huella a ")+pet.name} aria-pressed={active} onClick={()=>honor(pet.id)}><PawPrint size={19} fill={active?"currentColor":"none"} aria-hidden="true"/></button>
             </div>
           </div>
         </article>;
