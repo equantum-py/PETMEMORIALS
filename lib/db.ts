@@ -34,7 +34,7 @@ export function db() {
     CREATE TABLE IF NOT EXISTS memorials (id TEXT PRIMARY KEY, owner TEXT REFERENCES accounts(id) ON DELETE CASCADE, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL, species TEXT NOT NULL, born TEXT NOT NULL DEFAULT '', died TEXT NOT NULL DEFAULT '', title TEXT NOT NULL DEFAULT '', dedication TEXT NOT NULL DEFAULT '', story TEXT NOT NULL DEFAULT '', favorite TEXT NOT NULL DEFAULT '', visibility TEXT NOT NULL DEFAULT 'private' CHECK(visibility IN ('private','public','unlisted')), state TEXT NOT NULL DEFAULT 'draft' CHECK(state IN ('draft','published','archived','hidden')), messages INTEGER NOT NULL DEFAULT 1, photos TEXT NOT NULL DEFAULT '[]', created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, published TEXT) STRICT;
     CREATE INDEX IF NOT EXISTS public_memorials ON memorials(state, visibility, published DESC);
     CREATE INDEX IF NOT EXISTS owner_memorials ON memorials(owner);
-    CREATE TABLE IF NOT EXISTS messages (id TEXT PRIMARY KEY, memorial TEXT NOT NULL REFERENCES memorials(id) ON DELETE CASCADE, name TEXT NOT NULL, body TEXT NOT NULL, email TEXT NOT NULL DEFAULT '', state TEXT NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','approved','rejected')), created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP) STRICT;
+    CREATE TABLE IF NOT EXISTS messages (id TEXT PRIMARY KEY, memorial TEXT NOT NULL REFERENCES memorials(id) ON DELETE CASCADE, name TEXT NOT NULL, body TEXT NOT NULL, author_id TEXT REFERENCES accounts(id) ON DELETE SET NULL, email TEXT NOT NULL DEFAULT '', state TEXT NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','approved','rejected')), created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP) STRICT;
     CREATE INDEX IF NOT EXISTS memorial_messages ON messages(memorial, state, created DESC);
     CREATE TABLE IF NOT EXISTS reports (id TEXT PRIMARY KEY, message TEXT NOT NULL REFERENCES messages(id) ON DELETE CASCADE, reason TEXT NOT NULL, created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP) STRICT;
     CREATE TABLE IF NOT EXISTS transactions (id TEXT PRIMARY KEY, account TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE, plan TEXT NOT NULL REFERENCES plans(id), created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP) STRICT;
@@ -44,6 +44,10 @@ export function db() {
   `);
   connection.exec("BEGIN IMMEDIATE");
   try {
+    const columns = connection.prepare("PRAGMA table_info(messages)").all();
+    if (!columns.some(column => column.name === "author_id")) {
+      connection.exec("ALTER TABLE messages ADD COLUMN author_id TEXT REFERENCES accounts(id) ON DELETE SET NULL");
+    }
     const plan = connection.prepare("INSERT OR IGNORE INTO plans(id,name,photos,benefits) VALUES (?,?,?,?)");
     plan.run("free", "Free", 1, "Historia y dedicatoria|Mensajes con aprobación|Enlace para compartir");
     plan.run("premium", "Premium", 8, "Álbum con más fotografías|Historia y dedicatoria|Mensajes con aprobación");

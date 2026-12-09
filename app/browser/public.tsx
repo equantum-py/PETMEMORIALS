@@ -1,4 +1,6 @@
 "use client";
+import { isOwnerMessage, ownsMemorial, validMessageBody } from "../../lib/messages";
+import { OwnerBadge, OwnerMessageControls } from "../owner-message";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {useState} from "react";
@@ -47,12 +49,27 @@ export function DemoGallery({query,filter}:{query:string;filter:string}) {
 }
 export function DemoMemorial({slug,published}:{slug:string;published:boolean}) {
   const {state,update,ready}=useDemo();
-  const [sent,setSent]=useState(false);
+  const [feedback,setFeedback]=useState<{memorial:string;text:string}>();
   const user=current(state);
   const pet=state.pets.find(p=>p.slug===slug&&readable(p,user));
   if (!pet) return <section className="shell section narrow"><Heading title={ready?"Memorial no disponible":"Cargando memorial"}/>{ready&&<p>Los memoriales nuevos se guardan en el navegador donde se crearon. </p>}<Link className="button outline" href="/memoriales">Explorar memoriales</Link></section>;
+  const owner=ownsMemorial(pet,user?.id);
   const photos=JSON.parse(pet.photos) as string[];
   const messages=state.messages.filter(m=>m.memorial===pet.id&&m.state==="approved");
+  function manageOwn(form:FormData) {
+    const id=form.get("id"), task=form.get("task");
+    const body=String(form.get("body")??"").trim();
+    if(update(draft=>{
+      const target=draft.pets.find(item=>item.id===pet.id && item.id===form.get("memorial"));
+      const message=draft.messages.find(item=>item.id===id && item.memorial===pet.id);
+      if(!target||!message||!ownsMemorial(target,current(draft)?.id)||!isOwnerMessage(target,message)) {
+        throw new Error("Solo podés modificar tus propios mensajes.");
+      }
+      if(task==="delete") draft.messages=draft.messages.filter(item=>item!==message);
+      else if(task==="edit"&&validMessageBody(body)) message.body=body;
+      else throw new Error("Revisá el contenido de tu mensaje.");
+    })) setFeedback({memorial:pet.id,text:task==="delete"?"Mensaje eliminado.":"Mensaje actualizado."});
+  }
   const format=(date:string)=>date?new Intl.DateTimeFormat("es-PY",{dateStyle:"long",timeZone:"UTC"}).format(new Date(date+"T00:00:00Z")):"";
   return <article className="shell section"><Link className="text-link" href="/memoriales">← Volver a memoriales</Link>
     <div className="memorial-intro"><p className="tag">{"En memoria de"} · {species[pet.species]}</p><h1>{pet.name||"Memorial en preparación"}</h1><p>{(pet.id.startsWith("tributo-")?[pet.born.slice(0,4),pet.died.slice(0,4)]:[format(pet.born),format(pet.died)]).filter(Boolean).join(" — ")}</p>{pet.owner===null&&<small>Homenaje ficticio</small>}</div>
@@ -63,19 +80,24 @@ export function DemoMemorial({slug,published}:{slug:string;published:boolean}) {
       {pet.story&&<section><h2>{pet.title}</h2><p>{pet.story}</p></section>}
       {photos.length>1&&<section><h2>Álbum de recuerdos</h2><div className="grid two">{photos.slice(1).map(photo=><BrowserPhoto key={photo} className="gallery-photo" source={photo} alt={"Recuerdo de "+pet.name}/>)}</div></section>}
       {pet.favorite&&<section><h2>Un recuerdo favorito</h2><p>{pet.favorite}</p></section>}
-      {(!!messages.length||Boolean(pet.messages))&&<section className="stack"><h2>Mensajes y recuerdos</h2>{messages.map(m=><article className="panel stack" key={m.id}><strong>{m.name}</strong><p>{m.body}</p></article>)}
+      {feedback?.memorial===pet.id&&<Notice message={feedback.text}/>}
+      {(!!messages.length||Boolean(pet.messages))&&<section className="stack"><h2>Mensajes y recuerdos</h2>{messages.map(m=><article className="panel stack" key={m.id}><strong>{m.name}{isOwnerMessage(pet,m)&&<OwnerBadge/>}</strong><p>{m.body}</p>{owner&&isOwnerMessage(pet,m)&&<OwnerMessageControls key={m.body} message={m} action={manageOwn}/>}</article>)}
         {pet.state==="published"&&Boolean(pet.messages)&&<form className="panel stack" onSubmit={event=>{
           event.preventDefault();
           const form=event.currentTarget;
           const data=new FormData(form);
+          let ownerMessage=false;
           if(update(draft=>{
+            const account=current(draft);
             const target=draft.pets.find(p=>p.id===pet.id);
-            if(!target||target.state!=="published"||!target.messages||!readable(target,current(draft))) throw new Error("El memorial ya no recibe mensajes.");
-            const name=String(data.get("name")).trim(),body=String(data.get("body")).trim();
-            if(name.length<2||name.length>80||body.length<3||body.length>1500) throw new Error("Revisá el nombre y el mensaje.");
-            draft.messages.push({id:crypto.randomUUID(),memorial:target.id,name,body,email:"",state:"pending",created:new Date().toISOString()});
-          })){setSent(true);form.reset();}
-        }}><h3>Dejá un recuerdo</h3><p>El mensaje aparecerá después de su aprobación en este navegador.</p><label>Tu nombre<input name="name" required minLength={2} maxLength={80}/></label><label>Mensaje<textarea name="body" required minLength={3} maxLength={1500} rows={4}/></label><button className="button">Enviar mensaje</button>{sent&&<Notice message="Tu mensaje quedó pendiente de aprobación."/>}</form>}
+            if(!target||target.state!=="published"||!target.messages||!readable(target,account)) throw new Error("El memorial ya no recibe mensajes.");
+            const author=ownsMemorial(target,account?.id)?account:undefined;
+            ownerMessage=Boolean(author);
+            const name=author?.name??String(data.get("name")??"").trim(),body=String(data.get("body")??"").trim();
+            if(name.length<2||name.length>80||!validMessageBody(body)) throw new Error("Revisá el nombre y el mensaje.");
+            draft.messages.unshift({id:crypto.randomUUID(),memorial:target.id,name,body,email:"",authorId:author?.id,state:author?"approved":"pending",created:new Date().toISOString()});
+          })){setFeedback({memorial:pet.id,text:ownerMessage?"Tu mensaje se publicó.":"Tu mensaje quedó pendiente de aprobación."});form.reset();}
+        }}><h3>Dejá un recuerdo</h3><p>{owner?"Tu mensaje se publica directamente.":"El mensaje aparecerá después de su aprobación en este navegador."}</p>{!owner&&<label>Tu nombre<input name="name" required minLength={2} maxLength={80}/></label>}<label>Mensaje<textarea name="body" required minLength={3} maxLength={1500} rows={4}/></label><button className="button">Enviar mensaje</button></form>}
       </section>}
     </div>
   </article>;

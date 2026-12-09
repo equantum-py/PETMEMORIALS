@@ -1,5 +1,7 @@
 "use server";
 
+import { ownsMemorial, validMessageBody } from "./messages";
+
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -183,13 +185,34 @@ export async function saveMemorial(form: FormData): Promise<{ error?: string; ph
 
 export async function guestMessage(form: FormData) {
   const id = value(form,"id");
+  const user = await account();
   const pet = byId(id);
-  if (!pet || pet.state !== "published" || !pet.messages || !canRead(pet,await account())) redirect("/memoriales");
-  const name = value(form,"name"), body = value(form,"body"), email = value(form,"email");
-  const path = "/memorial/" + pet!.slug;
-  if (value(form,"website") || name.length < 2 || name.length > 80 || body.length < 3 || body.length > 1500 || (email && !emailSchema.safeParse(email).success) || overLimit("message:" + id, 12) || overLimit("message:global", 120)) notice(path,"Revisá tu mensaje o volvé a intentar en unos minutos.");
-  db().prepare("INSERT INTO messages(id,memorial,name,body,email) VALUES (?,?,?,?,?)").run(randomUUID(),id,name,body,email);
-  notice(path,"Tu mensaje quedó pendiente de aprobación.");
+  if (!pet || pet.state !== "published" || !pet.messages || !canRead(pet,user)) return redirect("/memoriales");
+  const author = ownsMemorial(pet,user?.id) ? user : null;
+  const name = author?.name ?? value(form,"name");
+  const body = value(form,"body"), email = author ? "" : value(form,"email");
+  const path = "/memorial/" + pet.slug;
+  if (value(form,"website") || name.length < 2 || name.length > 80 || !validMessageBody(body) || (email && !emailSchema.safeParse(email).success) || overLimit("message:" + id, 12) || overLimit("message:global", 120)) return notice(path,"Revisá tu mensaje o volvé a intentar en unos minutos.");
+  db().prepare("INSERT INTO messages(id,memorial,name,body,email,author_id,state) VALUES (?,?,?,?,?,?,?)")
+    .run(randomUUID(),id,name,body,email,author?.id ?? null,author ? "approved" : "pending");
+  revalidatePath(path);
+  return notice(path,author ? "Tu mensaje se publicó." : "Tu mensaje quedó pendiente de aprobación.");
+}
+
+export async function manageOwnMessage(form: FormData) {
+  const user = await requireAccount();
+  const pet = owned(value(form,"memorial"),user);
+  if (!pet) return redirect("/memoriales");
+  const path = "/memorial/" + pet.slug;
+  const id = value(form,"id"), task = value(form,"task"), body = value(form,"body");
+  if (task !== "delete" && (task !== "edit" || !validMessageBody(body))) return notice(path,"Revisá el contenido de tu mensaje.");
+  const filter = " WHERE id=? AND memorial=? AND author_id=?";
+  const result = task === "delete"
+    ? db().prepare("DELETE FROM messages"+filter).run(id,pet.id,user.id)
+    : db().prepare("UPDATE messages SET body=?"+filter).run(body,id,pet.id,user.id);
+  if (!result.changes) return notice(path,"Solo podés modificar tus propios mensajes.");
+  revalidatePath(path);
+  return notice(path,task === "delete" ? "Mensaje eliminado." : "Mensaje actualizado.");
 }
 
 export async function reportMessage(form: FormData) {

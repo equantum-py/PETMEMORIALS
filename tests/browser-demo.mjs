@@ -1,3 +1,4 @@
+import {verifyOwnerMessages,verifyOwnerOnAnotherMemorial} from "./owner-messages.mjs";
 import assert from "node:assert/strict";
 import {chromium} from "playwright-core";
 import sharp from "sharp";
@@ -88,11 +89,21 @@ try{
   assert((await page.locator(".memorial-cover img").getAttribute("src")).startsWith("blob:"));
   await page.goto("/");
   await mural.getByRole("link",{name:"Ver memorial de Nube Local"}).waitFor();
+  await page.goto(memorial);
+  await verifyOwnerMessages(page);
+  await verifyOwnerOnAnotherMemorial(page);
   await page.goto("/dashboard");
   await page.getByRole("button",{name:"Cerrar sesión"}).click();
   await page.waitForURL(new URL("/",baseURL).href);
+  await page.goto("/registro");
+  await page.getByLabel("Nombre",{exact:true}).fill("Familia de prueba");
+  await page.getByLabel("Correo de prueba").fill("visita@example.test");
+  await page.getByRole("button",{name:"Crear cuenta"}).click();
+  await heading("Mi panel").waitFor();
   await page.goto(memorial);
-  await page.getByLabel("Tu nombre").fill("Visita ficticia");
+  await page.getByText("Tu memoria sigue acá.",{exact:true}).waitFor();
+  assert.equal(await page.getByText("Editar mensaje",{exact:true}).count(),0);
+  await page.getByLabel("Tu nombre").fill("Familia de prueba");
   await page.getByLabel("Mensaje",{exact:true}).fill("Un recuerdo muy bonito.");
   await page.getByRole("button",{name:"Enviar mensaje"}).click();
   await page.getByText("Tu mensaje quedó pendiente de aprobación.").waitFor();
@@ -104,6 +115,7 @@ try{
   await page.getByRole("button",{name:"Aprobar",exact:true}).click();
   await page.goto(memorial);
   await page.getByText("Un recuerdo muy bonito.",{exact:true}).waitFor();
+  assert.equal(await page.getByText("· Propietario",{exact:true}).count(),1);
   await page.goto(editor);
   await next();await next();
   await page.getByLabel("Dedicatoria").fill("Dedicatoria actualizada.");

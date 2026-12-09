@@ -1,3 +1,4 @@
+import {verifyOwnerMessages,verifyOwnerOnAnotherMemorial} from "./owner-messages.mjs";
 import sharp from "sharp";
 import {resolve} from "node:path";
 import {chromium} from "playwright-core";
@@ -101,6 +102,11 @@ const img=await pub.locator(".memorial-cover img").getAttribute("src");
 assert.equal((await pub.request.get(img)).status(),200);
 await page.getByRole("button",{name:"Copiar enlace"}).click();
 await waitText(page,"Enlace copiado.");
+await verifyOwnerMessages(page);
+await verifyOwnerOnAnotherMemorial(page);
+await pub.goto(path);
+await pub.getByText("Tu memoria sigue acá.",{exact:true}).waitFor();
+assert.equal(await pub.getByText("Editar mensaje",{exact:true}).count(),0);
 await pub.getByLabel("Tu nombre").fill("Visita de ejemplo");
 await pub.getByLabel("Mensaje",{exact:true}).fill("Qué lindo recuerdo de prueba.");
 await pub.getByRole("button",{name:"Enviar mensaje"}).click();
