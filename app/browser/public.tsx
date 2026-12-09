@@ -3,7 +3,8 @@ import { isOwnerMessage, ownsMemorial, validMessageBody } from "../../lib/messag
 import { OwnerBadge, OwnerMessageControls } from "../owner-message";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
-import {useState} from "react";
+import {useEffect,useState} from "react";
+import { PawPrint, Flame, Flower2, Mail } from "lucide-react";
 import { Mural } from "../mural";
 import { matchesTribute, publicTributes } from "../../lib/mural";
 import { HomeView } from "../home";
@@ -52,6 +53,29 @@ export function DemoGallery({query,filter}:{query:string;filter:string}) {
     {pages>1&&<nav className="actions pagination" aria-label="Paginación">{position>1&&<button className="button outline" onClick={()=>setPage(position-1)}>Anterior</button>}<span>{position} de {pages}</span>{position<pages&&<button className="button outline" onClick={()=>setPage(position+1)}>Siguiente</button>}</nav>}
   </section>;
 }
+function Remembrance({id,name,account,canShare,onShare}:{id:string;name:string;account?:string;canShare:boolean;onShare:(body:string)=>boolean}) {
+  const [marks,setMarks]=useState<string[]>([]);
+  const [letter,setLetter]=useState("");
+  const [saved,setSaved]=useState<string[]>([]);
+  const [mode,setMode]=useState("private");
+  const [notice,setNotice]=useState("");
+  const keys=["petmemorials.tributes.v1","petmemorials.candles.v1","petmemorials.flowers.v1"];
+  const letterKey="petmemorials.letters.v1:"+JSON.stringify([account,id]);
+  function read(key:string):string[]{const value:unknown=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value.filter((v):v is string=>typeof v==="string"):[];}
+  useEffect(()=>{
+    const sync=()=>{try{setMarks(keys.filter(key=>read(key).includes(id)));setSaved(account?read(letterKey):[]);}catch{setNotice("No pudimos leer tus recuerdos guardados.");}};
+    sync();window.addEventListener("storage",sync);return()=>window.removeEventListener("storage",sync);
+  },[id,account,letterKey]);
+  function toggle(key:string){try{const old=read(key);const active=old.includes(id);localStorage.setItem(key,JSON.stringify(active?old.filter(v=>v!==id):[...old,id]));setMarks(keys.filter(k=>read(k).includes(id)));setNotice(active?"Retiraste tu gesto.":"Tu gesto de cariño quedó guardado.");}catch{setNotice("No pudimos guardar tu gesto.");}}
+  const actions=[{key:keys[0],Icon:PawPrint,label:"Dejá una huella",done:"Huella dejada"},{key:keys[1],Icon:Flame,label:"Encendé una vela",done:"Vela encendida"},{key:keys[2],Icon:Flower2,label:"Dejá una flor",done:"Flor depositada"}];
+  return <section className="remembrance stack"><h2>Un gesto de amor</h2><p>Recordá a {name} con un pequeño homenaje.</p><div className="remembrance-actions">{actions.map(({key,Icon,label,done})=><button key={key} type="button" aria-pressed={marks.includes(key)} onClick={()=>toggle(key)}><Icon size={26} aria-hidden="true"/><span>{marks.includes(key)?done:label}</span></button>)}</div>
+    <details className="remembrance-letter"><summary><Mail size={20} aria-hidden="true"/> Cartas al cielo</summary><p>Escribí aquello que todavía querés decirle.</p>
+    {!account?<p>Iniciá sesión para guardar tus cartas. <Link href="/iniciar-sesion">Iniciar sesión</Link></p>:<form className="stack" onSubmit={event=>{event.preventDefault();const body=letter.trim();if(body.length<3||body.length>1500)return;try{if(mode==="shared"){if(!canShare||!onShare(body))return;setNotice("Tu carta fue enviada al memorial.");}else{const next=[body,...read(letterKey)];localStorage.setItem(letterKey,JSON.stringify(next));setSaved(next);setNotice("Tu carta personal quedó guardada en este navegador.");}setLetter("");}catch{setNotice("No pudimos guardar tu carta.");}}}>
+    <label>Querido/a {name}<textarea value={letter} onChange={e=>setLetter(e.target.value)} required minLength={3} maxLength={1500} rows={5}/></label><label>Visibilidad<select value={mode} onChange={e=>setMode(e.target.value)}><option value="private">Personal · solo en este navegador</option>{canShare&&<option value="shared">Compartir en el memorial</option>}</select></label><button className="button">Guardar carta</button></form>}
+    {account&&saved.map((body,i)=><div className="panel stack" key={i}><p>{body}</p><button type="button" className="button outline" onClick={()=>{try{const next=read(letterKey).filter((_,j)=>j!==i);localStorage.setItem(letterKey,JSON.stringify(next));setSaved(next);}catch{setNotice("No pudimos eliminar la carta.");}}}>Eliminar carta</button></div>)}
+    </details><p role="status">{notice}</p></section>;
+}
+
 export function DemoMemorial({slug,published}:{slug:string;published:boolean}) {
   const {state,update,ready}=useDemo();
   const [feedback,setFeedback]=useState<{memorial:string;text:string}>();
@@ -88,6 +112,7 @@ export function DemoMemorial({slug,published}:{slug:string;published:boolean}) {
       {pet.story&&<section><h2>{pet.title}</h2><p>{pet.story}</p></section>}
       {photos.length>1&&<section><h2>Álbum de recuerdos</h2><div className="grid two">{photos.slice(1).map(photo=><BrowserPhoto key={photo} className="gallery-photo" source={photo} alt={"Recuerdo de "+pet.name}/>)}</div></section>}
       {pet.favorite&&<section><h2>Un recuerdo favorito</h2><p>{pet.favorite}</p></section>}
+      {ready&&pet.state==="published"&&<Remembrance key={pet.id+":"+user?.id} id={pet.id} name={pet.name} account={user?.id} canShare={Boolean(pet.messages)} onShare={body=>Boolean(update(draft=>{const account=current(draft);const target=draft.pets.find(p=>p.id===pet.id);if(!account||!target||target.state!=="published"||!target.messages||!readable(target,account)||!validMessageBody(body))throw new Error("No se pudo compartir la carta.");const author=ownsMemorial(target,account.id);draft.messages.unshift({id:crypto.randomUUID(),memorial:target.id,name:account.name,body:body,email:"",authorId:account.id,state:author?"approved":"pending",created:new Date().toISOString()});}))}/>}
       {feedback?.memorial===pet.id&&<Notice message={feedback.text}/>}
       {(!!messages.length||Boolean(pet.messages))&&<section className="stack"><h2>Mensajes y recuerdos</h2>{messages.map(m=><article className="panel stack" key={m.id}><strong>{m.name}{isOwnerMessage(pet,m)&&<OwnerBadge/>}</strong><p>{m.body}</p>{owner&&isOwnerMessage(pet,m)&&<OwnerMessageControls key={m.body} message={m} action={manageOwn}/>}</article>)}
         {pet.state==="published"&&Boolean(pet.messages)&&!ready&&<p role="status">Verificando tu sesión…</p>}
