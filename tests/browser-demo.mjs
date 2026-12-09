@@ -90,7 +90,23 @@ try{
   await page.goto("/");
   await mural.getByRole("link",{name:"Ver memorial de Nube Local"}).waitFor();
   await page.goto(memorial);
+  // Preserve a previously saved message without ownership metadata, along with the existing photo and profile.
+  await page.evaluate(()=>{
+    const key="petmemorials.browser.v1";
+    const saved=JSON.parse(localStorage.getItem(key));
+    const pet=saved.pets.find(item=>item.slug===location.pathname.split("/").at(-1));
+    saved.messages.push({id:"legacy-message",memorial:pet.id,name:"Recuerdo anterior",body:"Este mensaje ya estaba guardado.",email:"",state:"approved",created:"2025-01-01"});
+    localStorage.setItem(key,JSON.stringify(saved));
+  });
+  await page.reload();
+  const form=page.locator("form").filter({has:page.getByRole("heading",{name:"Dejá un recuerdo"})});
+  await form.getByText("Familia de prueba",{exact:true}).waitFor();
   await verifyOwnerMessages(page);
+  await page.goto(memorial);
+  await page.getByText("Este mensaje ya estaba guardado.",{exact:true}).waitFor();
+  await page.locator(".memorial-cover img").waitFor();
+  assert((await page.locator(".memorial-cover img").getAttribute("src")).startsWith("blob:"));
+
   await verifyOwnerOnAnotherMemorial(page);
   await page.goto("/dashboard");
   await page.getByRole("button",{name:"Cerrar sesión"}).click();
@@ -115,7 +131,7 @@ try{
   await page.getByRole("button",{name:"Aprobar",exact:true}).click();
   await page.goto(memorial);
   await page.getByText("Un recuerdo muy bonito.",{exact:true}).waitFor();
-  assert.equal(await page.getByText("· Propietario",{exact:true}).count(),1);
+  assert.equal(await page.locator("article strong").getByText("· Propietario",{exact:true}).count(),1);
   await page.goto(editor);
   await next();await next();
   await page.getByLabel("Dedicatoria").fill("Dedicatoria actualizada.");

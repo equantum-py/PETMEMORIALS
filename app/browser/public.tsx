@@ -82,7 +82,8 @@ export function DemoMemorial({slug,published}:{slug:string;published:boolean}) {
       {pet.favorite&&<section><h2>Un recuerdo favorito</h2><p>{pet.favorite}</p></section>}
       {feedback?.memorial===pet.id&&<Notice message={feedback.text}/>}
       {(!!messages.length||Boolean(pet.messages))&&<section className="stack"><h2>Mensajes y recuerdos</h2>{messages.map(m=><article className="panel stack" key={m.id}><strong>{m.name}{isOwnerMessage(pet,m)&&<OwnerBadge/>}</strong><p>{m.body}</p>{owner&&isOwnerMessage(pet,m)&&<OwnerMessageControls key={m.body} message={m} action={manageOwn}/>}</article>)}
-        {pet.state==="published"&&Boolean(pet.messages)&&<form className="panel stack" onSubmit={event=>{
+        {pet.state==="published"&&Boolean(pet.messages)&&!ready&&<p role="status">Verificando tu sesión…</p>}
+        {pet.state==="published"&&Boolean(pet.messages)&&ready&&<form className="panel stack" onSubmit={event=>{
           event.preventDefault();
           const form=event.currentTarget;
           const data=new FormData(form);
@@ -93,11 +94,12 @@ export function DemoMemorial({slug,published}:{slug:string;published:boolean}) {
             if(!target||target.state!=="published"||!target.messages||!readable(target,account)) throw new Error("El memorial ya no recibe mensajes.");
             const author=ownsMemorial(target,account?.id)?account:undefined;
             ownerMessage=Boolean(author);
+            if(owner!==ownerMessage) throw new Error("Tu sesión cambió. Volvé a intentar con la cuenta que está activa.");
             const name=author?.name??String(data.get("name")??"").trim(),body=String(data.get("body")??"").trim();
             if(name.length<2||name.length>80||!validMessageBody(body)) throw new Error("Revisá el nombre y el mensaje.");
             draft.messages.unshift({id:crypto.randomUUID(),memorial:target.id,name,body,email:"",authorId:author?.id,state:author?"approved":"pending",created:new Date().toISOString()});
-          })){setFeedback({memorial:pet.id,text:ownerMessage?"Tu mensaje se publicó.":"Tu mensaje quedó pendiente de aprobación."});form.reset();}
-        }}><h3>Dejá un recuerdo</h3><p>{owner?"Tu mensaje se publica directamente.":"El mensaje aparecerá después de su aprobación en este navegador."}</p>{!owner&&<label>Tu nombre<input name="name" required minLength={2} maxLength={80}/></label>}<label>Mensaje<textarea name="body" required minLength={3} maxLength={1500} rows={4}/></label><button className="button">Enviar mensaje</button></form>}
+          })){setFeedback({memorial:pet.id,text:ownerMessage?"Tu recuerdo fue publicado":"Tu mensaje quedó pendiente de aprobación."});form.reset();}
+        }}><h3>Dejá un recuerdo</h3><p>{owner?<><strong>{user.name}</strong><OwnerBadge/>. Tu recuerdo se publica directamente.</>:"El mensaje aparecerá después de su aprobación."}</p>{!owner&&<label>Tu nombre<input name="name" required minLength={2} maxLength={80}/></label>}<label>Mensaje<textarea name="body" required minLength={3} maxLength={1500} rows={4}/></label><button className="button">Enviar mensaje</button></form>}
       </section>}
     </div>
   </article>;

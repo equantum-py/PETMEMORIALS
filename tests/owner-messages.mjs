@@ -2,10 +2,14 @@ import assert from "node:assert/strict";
 
 export async function verifyOwnerMessages(page) {
   const form = page.locator("form").filter({has:page.getByRole("heading",{name:"Dejá un recuerdo"})});
+  await form.waitFor();
+  assert.equal(await form.getByLabel("Tu nombre").count(),0);
+  assert.equal((await form.innerText()).includes("en este navegador"),false);
   const send = async body => {
     await form.getByLabel("Mensaje",{exact:true}).fill(body);
     await form.getByRole("button",{name:"Enviar mensaje"}).click();
     await page.getByRole("paragraph").filter({hasText:body}).waitFor();
+    await page.getByText("Tu recuerdo fue publicado",{exact:true}).waitFor();
   };
   await send("Siempre en nuestro corazón.");
   const own = page.locator("article").filter({

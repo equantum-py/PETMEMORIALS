@@ -196,7 +196,7 @@ export async function guestMessage(form: FormData) {
   db().prepare("INSERT INTO messages(id,memorial,name,body,email,author_id,state) VALUES (?,?,?,?,?,?,?)")
     .run(randomUUID(),id,name,body,email,author?.id ?? null,author ? "approved" : "pending");
   revalidatePath(path);
-  return notice(path,author ? "Tu mensaje se publicó." : "Tu mensaje quedó pendiente de aprobación.");
+  return notice(path,author ? "Tu recuerdo fue publicado" : "Tu mensaje quedó pendiente de aprobación.");
 }
 
 export async function manageOwnMessage(form: FormData) {
