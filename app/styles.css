@@ -47,12 +47,6 @@ button, summary { cursor: pointer; }
 .button.outline:hover { background: var(--surface); border-color: var(--green); }
 .text-link { color: var(--green); display: inline-flex; align-items: center; gap: var(--space-1); font-weight: 750; }
 
-.hero { align-items: center; padding-block: var(--space-4) var(--space-5); }
-.hero-copy { grid-column: span 5; display: grid; gap: var(--space-2); }
-.hero-copy p { font-size: var(--text-lead); max-width: 38ch; color: var(--muted); }
-.hero h1 em { font-weight: 600; color: #496657; }
-.hero-photo { grid-column: 7 / -1; width: 100%; overflow: hidden; border-radius: var(--radius); background: var(--beige); }
-.hero-photo img { width: 100%; height: auto; display: block; aspect-ratio: 1.7; object-fit: cover; object-position: center 43%; }
 .showcase { background: var(--surface); border-block: 1px solid var(--line); }
 .grid { display: grid; gap: var(--grid-gap); }
 .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -69,7 +63,6 @@ button, summary { cursor: pointer; }
 .icon-box { display: grid; place-items: center; width: var(--space-6); height: var(--space-6); border-radius: var(--radius); background: var(--surface); color: var(--green); flex: none; }
 .step-grid { padding: 0; margin: 0; list-style: none; }
 .step-mark { margin-bottom: var(--space-2); }
-.step-number { color: var(--muted); font-size: var(--text-xs); font-weight: 750; letter-spacing: .06em; }
 .ribbon { padding: var(--space-3); border-radius: var(--radius); background: var(--beige); }
 .ribbon article { display: flex; align-items: flex-start; gap: var(--space-2); }
 .ribbon p { margin-top: var(--space-1); color: var(--muted); }
@@ -178,17 +171,9 @@ input[type=checkbox] { width: 18px; min-height: 18px; accent-color: var(--green)
   .desktop-nav, .nav-actions { display: none; }
   .top { grid-template-columns: 1fr auto; min-height: 72px; }
   .mobile-menu { display: block; }
-  .hero-copy { grid-column: span 6; }
-  .hero-photo { grid-column: 7 / -1; }
-  .hero-photo img { aspect-ratio: 1.38; }
   .mural-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
-  .hero { gap: var(--space-2); padding-block: var(--space-3); }
-  .hero-copy, .hero-photo { grid-column: 1 / -1; }
-  .hero h1 { max-width: 17ch; }
-  .hero-copy p { font-size: var(--text-base); }
-  .hero-photo img { aspect-ratio: 1.95; }
   .actions { gap: var(--space-1); }
   .mural-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mural-tools { gap: var(--space-1); }
@@ -206,10 +191,6 @@ input[type=checkbox] { width: 18px; min-height: 18px; accent-color: var(--green)
 }
 @media (max-width: 430px) {
   .top { min-height: 64px; }
-  .hero h1 { font-size: clamp(2.625rem, 11vw, 3.25rem); }
-  .hero-copy .actions { display: grid; grid-template-columns: 1fr 1fr; }
-  .hero-copy .button { padding-inline: var(--space-1); font-size: .8125rem; }
-  .hero-copy .button svg { display: none; }
   .mural-grid { gap: var(--space-1); }
   .mural-body { padding: var(--space-1); }
   .mural-meta { min-height: var(--space-4); }
@@ -226,68 +207,21 @@ input[type=checkbox] { width: 18px; min-height: 18px; accent-color: var(--green)
   .button { transition: none; }
 }
 
-/* Jardín eterno: photographic album, consistent grid and quiet memorial details. */
-.hero {padding-block:clamp(24px,4vw,56px);}
-.garden-eyebrow {font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700;}
-.hero .garden-album {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:transparent;overflow:visible;}
-.garden-album figure {margin:0;padding:8px 8px 10px;background:#fffdf9;border:1px solid #e0d5c5;border-radius:4px;box-shadow:0 4px 12px #493c2510;min-width:0;}
-.garden-album .garden-main {grid-column:1/-1;}
-.hero .garden-album img {aspect-ratio:2.65;object-fit:cover;object-position:center 40%;border-radius:2px;}
-.hero .garden-album .garden-main img {aspect-ratio:2.7;}
-.garden-album figcaption {font:600 1rem/1.3 var(--serif);text-align:center;color:var(--green);padding-top:6px;}
-.mural {background:#e7ece2;}
-.mural-heading h2 {letter-spacing:-.025em;}
-.mural-card {border:1px solid #d9d0bf;border-radius:5px;padding:10px;background:#fffdf9;box-shadow:0 4px 12px #493c250b;}
-.mural-image {border-radius:2px;}
-.mural-body {padding:14px 4px 4px;}
-.mural-body h3 {text-align:center;}
-.mural-body h3 a {justify-content:center;}
-.mural-meta {text-align:center;}
-.mural-dedication {font-style:italic;}
-.mural-credit {border-top:1px solid #e4d8c5;}
-.mural-heart {border-radius:50%;color:#795740;}
-.memorial-cover {border:10px solid #fffdf9;box-shadow:0 0 0 1px #d9d0bf,0 8px 24px #493c2510;border-radius:4px;aspect-ratio:auto;}
-.memorial-cover img {height:auto;max-height:620px;object-fit:contain;}
-.memorial-copy blockquote {border-block:1px solid #d9d0bf;padding:24px 12px;text-align:center;}
-@media(max-width:767px){.hero .garden-album {gap:8px;}.hero .garden-album .garden-main img {aspect-ratio:2.4;}.garden-album figcaption {font-size:.875rem;}.mural-card {padding:6px;}.mural-body {padding:10px 3px 3px;}.memorial-cover {border-width:6px;}}
-
-/* Sanctuary editorial composition */
-.sanctuary-hero {padding-block:clamp(32px,5vw,80px);}
-.sanctuary-hero .hero-copy {gap:20px;}
-.sanctuary-hero h1 {font-size:clamp(3rem,6.2vw,6.5rem);line-height:.98;letter-spacing:-.055em;}
-.sanctuary-hero h1 em {display:block;color:#63765d;}
-.sanctuary-hero .garden-eyebrow {color:#795740;letter-spacing:.18em;}
-.sanctuary-hero .garden-album {position:relative;grid-template-columns:1fr 1fr;gap:16px;padding:18px 12px 12px;background:#e7e9dc;border-radius:48% 48% 12% 12% / 35% 35% 12% 12%;}
-.sanctuary-hero .garden-album figure {position:relative;z-index:1;padding:7px 7px 10px;box-shadow:0 8px 20px #263d321a;}
-.sanctuary-hero .garden-album .garden-main {width:84%;justify-self:center;border-radius:48% 48% 5px 5px;overflow:hidden;transform:rotate(-3deg);}
-.sanctuary-hero .garden-album .garden-main img {aspect-ratio:1.55;object-position:center;border-radius:48% 48% 2px 2px;}
-.sanctuary-hero .garden-album figure:nth-of-type(2) {transform:rotate(-5deg);}
-.sanctuary-hero .garden-album figure:nth-of-type(3) {transform:rotate(4deg);}
-.sanctuary-hero .garden-album figure:not(.garden-main) img {aspect-ratio:1.8;object-position:center 30%;}
-.garden-orbit {position:absolute;right:1%;top:7%;z-index:2;display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:#e9d9c2;color:#795740;border:1px solid #b69a68;transform:rotate(15deg);}
-.sanctuary-note {display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 20px;background:#ede4d8;color:#594a39;text-align:center;}
-.sanctuary-note p {font:italic 600 clamp(1.1rem,2vw,1.5rem)/1.4 var(--serif);}
-.mural {background:#edf0e7;}
+/* Shared editorial sections */
 .mural-heading {text-align:center;margin-bottom:24px;}
 .mural-heading h2 {font-size:clamp(2.2rem,4vw,3.7rem);}
-.mural-card {padding:12px;border-radius:100px 100px 8px 8px / 70px 70px 8px 8px;box-shadow:none;background:#fffdf9;}
-.mural-image {aspect-ratio:1.12;border-radius:100px 100px 3px 3px / 65px 65px 3px 3px;}
-.mural-body h3 {font-weight:600;}
-.mural-body h3 a svg {display:none;}
-.mural-dedication {font-family:var(--serif);font-size:1.05rem;line-height:1.45;height:4.35em;text-align:center;}
-.mural-credit {padding-top:10px;}
-.mural-heart {color:#795740;background:#f7f0e6;}
+.mural-body h3 {text-align:center;font-weight:650;}
+.mural-body h3 a {justify-content:center;}
+.mural-body h3 svg {display:none;}
+.mural-meta {text-align:center;}
+.mural-dedication {text-align:center;font-style:italic;}
+.mural-heart {border-radius:50%;color:var(--gold-ink);}
 .sanctuary-steps .section-top {justify-content:center;text-align:center;}
 .sanctuary-steps .step {border:0;box-shadow:none;background:transparent;text-align:center;position:relative;}
 .sanctuary-steps .step-mark {justify-content:center;position:relative;}
-.sanctuary-steps .icon-box {border-radius:50%;width:64px;height:64px;background:#e2e8db;border:1px solid #b8c4af;}
-.sanctuary-steps .step-number {position:absolute;left:calc(50% + 22px);top:0;background:#ede4d8;border-radius:50%;padding:5px;}
-.sanctuary-plans .plan {border:1px solid #d9cbb7;border-radius:24px 24px 8px 8px;box-shadow:none;padding:24px;}
-.sanctuary-plans .plan-premium {background:#e9eee3;}
-.sanctuary-plans .plan-plus {background:#f4e9df;}
-.site-header .brand-icon {border-radius:50%;}
-@media(min-width:768px){.sanctuary-steps .step:not(:last-child)::after {content:"";position:absolute;top:56px;left:calc(50% + 44px);width:calc(100% - 64px);border-top:1px dashed #b69a68;pointer-events:none;}}
-@media(max-width:767px){.sanctuary-hero .hero-copy {gap:12px;text-align:center;justify-items:center;}.sanctuary-hero .hero-copy p {max-width:34ch;}.sanctuary-hero .actions {width:100%;justify-content:center;}.sanctuary-hero .garden-album {max-width:460px;justify-self:center;gap:8px;padding:10px;}.garden-orbit {width:48px;height:48px;}.garden-orbit svg {width:25px;}.mural-card {padding:7px;border-radius:60px 60px 6px 6px / 45px 45px 6px 6px;}.mural-image {border-radius:55px 55px 3px 3px / 40px 40px 3px 3px;}.mural-dedication {font-size:.9rem;}.mural-heading {margin-bottom:12px;}.sanctuary-steps .step {padding:12px;}.sanctuary-plans .plan {padding:18px;}}
+.sanctuary-steps .icon-box {border-radius:50%;width:64px;height:64px;background:var(--surface);border:1px solid var(--line);color:var(--gold-ink);}
+@media(min-width:768px){.sanctuary-steps .step:not(:last-child)::after {content:"";position:absolute;top:56px;left:calc(50% + 44px);width:calc(100% - 64px);border-top:1px solid var(--line);pointer-events:none;}}
+@media(max-width:767px){.mural-heading {margin-bottom:12px;}.sanctuary-steps .step {padding:12px;}}
 
 /* V4 remembrance gestures */
 .remembrance {padding:clamp(16px,3vw,30px);background:#edf0e7;border:1px solid #d8dfd0;border-radius:24px 24px 8px 8px;text-align:center;}
@@ -361,3 +295,128 @@ input[type=checkbox] { width: 18px; min-height: 18px; accent-color: var(--green)
 .memory-avatar{background:#e2e9dc;border:1px solid #c4d0ba}
 @media(max-width:767px){.memorial-copy.narrow{gap:20px;padding-block:20px}.memorial-intro{margin-top:16px}.memorial-cover.v5-cover{margin-top:16px;border-width:5px}.memorial-copy blockquote{padding:18px 6px}.tribute-garden{min-height:145px;padding:18px 8px}.remembrance-actions button{min-height:84px}.memorial-copy article.panel{padding:16px}}
 @media(prefers-reduced-motion:reduce){.remembrance-actions button{transition:none}.remembrance-actions button:hover{transform:none}}
+
+/* V7 — portada fotográfica y sistema conmemorativo */
+.site-header {background:var(--dark);color:var(--paper);border-bottom:1px solid #ffffff24;}
+.site-header .brand {color:var(--paper);letter-spacing:.035em;}
+.site-header .brand-icon {background:transparent;color:var(--gold);border:1px solid #cb9c5288;border-radius:50%;}
+.site-header .wordmark {font-weight:650;}
+.top {min-height:88px;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;}
+.desktop-nav {gap:clamp(10px,1.4vw,24px);font-weight:550;}
+.desktop-nav a {border-bottom:1px solid transparent;}
+.desktop-nav a[aria-current="page"] {color:#fffdf8;border-color:var(--gold);}
+.desktop-nav a:hover,.account-link:hover {color:var(--gold-hover);text-decoration:none;}
+.mobile-menu summary {color:var(--paper);}
+.mobile-menu nav {color:var(--ink);background:var(--paper);}
+.mobile-menu nav a[aria-current="page"] {color:var(--gold-ink);text-decoration:underline;text-underline-offset:4px;}
+.site-header :focus-visible,.memorial-hero :focus-visible,.site-footer :focus-visible {outline-color:#f1c97f;}
+.mobile-menu nav :focus-visible {outline-color:var(--focus);}
+.site-footer {background:var(--dark);color:var(--paper);}
+.footer .brand-icon {background:none;border:1px solid #cb9c5277;color:var(--gold);border-radius:50%;}
+.footer-brand p,.footer small {color:#ddd4c6;}
+.footer h2 {color:#f1d4a3;}
+.footer small {border-color:#ffffff26;}
+
+.button {background:var(--green);border-color:var(--green);}
+.button:hover {background:var(--green-hover);border-color:var(--green-hover);}
+.button.outline:not(:focus-visible) {outline:none;}
+.site-header .button,.memorial-hero .button:not(.outline) {background:var(--gold);border-color:var(--gold);color:#211b12;}
+.site-header .button:hover,.memorial-hero .button:not(.outline):hover {background:var(--gold-hover);border-color:var(--gold-hover);}
+body:has(.memorial-hero) .site-header {position:absolute;top:0;left:0;right:0;border-bottom:0;background:linear-gradient(180deg,#171b16ed,#181c18a8 75%,transparent);}
+.memorial-hero {position:relative;isolation:isolate;overflow:hidden;display:grid;background:#252920;color:#fffdf8;}
+.hero-backdrop {position:absolute;inset:0;z-index:-1;overflow:hidden;}
+.hero-backdrop img {display:block;width:100%;height:100%;object-fit:cover;object-position:center 39%;}
+.hero-backdrop::after {position:absolute;inset:0;content:"";background:linear-gradient(180deg,#19201830 0%,#171b1633 22%,#191d18a8 56%,#1b1d1aed 83%,#1b1d1a 100%);}
+.memorial-hero .hero {display:flex;align-items:flex-end;justify-content:center;min-height:clamp(670px,94svh,900px);padding:132px 0 clamp(54px,8vh,82px);}
+.memorial-hero .hero-copy {width:min(800px,100%);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;}
+.memorial-hero h1 {color:#fffdf8;font-size:clamp(3rem,4.9vw,5.1rem);font-weight:650;line-height:.99;letter-spacing:-.028em;text-shadow:0 2px 20px #171b1699;max-width:none;}
+.gold-rule {width:54px;height:2px;background:var(--gold);flex:none;}
+.memorial-hero .hero-copy p {color:#fffdf8;max-width:64ch;font-size:clamp(1rem,1.45vw,1.24rem);line-height:1.55;}
+.memorial-hero .actions {justify-content:center;gap:14px;margin-top:8px;}
+.memorial-hero .button {min-height:54px;padding-inline:28px;font-size:.95rem;border-radius:7px;}
+.memorial-hero .button.outline {background:#1c201c44;border-color:#ffffffb3;color:#fffdf8;}
+.memorial-hero .button.outline:hover {background:#ffffff26;border-color:#fffdf8;}
+
+.mural {background:var(--ivory);border:0;padding-block:clamp(36px,5vw,64px);}
+.mural-heading::before,.memorial-intro::after {content:"";display:block;width:44px;height:2px;background:var(--gold);margin:0 auto 14px;}
+.mural-heading p {margin-top:8px;}
+.mural-card,.pet-card {background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:6px;overflow:hidden;}
+.mural-card {padding:8px;}
+.mural-image {border-radius:3px;aspect-ratio:4/3;}
+.mural-body {padding:14px 6px 5px;}
+.mural-dedication {font:italic 400 var(--text-sm)/1.5 var(--sans);height:4.5em;}
+.mural-meta,.card-body .tag {color:var(--gold-ink);}
+.mural-heart {background:#f8f0e3;border-color:var(--line);}
+.mural-heart:hover,.mural-heart[aria-pressed=true] {background:#eddbc0;border-color:#b58c54;}
+.mural-filters button[aria-pressed=true] {background:var(--green);}
+.pet-card .card-title h3 {font:650 2rem/1.05 var(--serif);}
+.pet-card .card-body {display:grid;gap:6px;}
+
+.page-heading {position:relative;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px;}
+.page-heading .heading-motif {display:flex;align-items:center;gap:10px;color:var(--gold-ink);margin-bottom:12px;}
+.heading-motif::after {content:"";width:42px;height:1px;background:var(--gold);}
+.page-heading h1 {font-size:clamp(2.65rem,5vw,4.75rem);}
+.page-heading-photo {isolation:isolate;overflow:hidden;background:var(--dark);color:var(--paper);border:0;border-radius:6px;padding:clamp(24px,4vw,52px);min-height:220px;display:flex;align-items:center;}
+.page-heading-photo .page-heading-copy {width:min(620px,68%);position:relative;z-index:1;}
+.page-heading-photo h1,.page-heading-photo p {color:var(--paper);}
+.page-heading-photo .heading-motif {color:var(--gold-hover);}
+.heading-photo {position:absolute;z-index:-1;inset:0 0 0 42%;overflow:hidden;}
+.heading-photo img {display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%;}
+.heading-photo::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark) 0%,#282d25bd 37%,#282d2520 100%);}
+.faq-section,.showcase:not(.mural) {background:var(--surface);}
+.ribbon {background:var(--surface);border:1px solid var(--line);}
+.icon-box {color:var(--gold-ink);background:var(--surface);}
+.plan {border-top:3px solid #b8a58a;}
+.plan-premium {background:#f3eadb;border-top-color:#b3894d;}
+.plan-plus {background:var(--paper);border-top-color:var(--green);}
+.plan-heading h3 {font:650 2rem/1.15 var(--serif);}
+.plan li svg {color:var(--gold-ink);}
+.sanctuary-steps .section-top {width:100%;}
+
+.memorial-intro .tag {color:var(--gold-ink);}
+.memorial-intro::after {margin:20px auto 0;}
+.memorial-cover,.memorial-cover.v5-cover {width:fit-content;max-width:100%;aspect-ratio:auto;border:8px solid var(--paper);border-radius:5px;box-shadow:0 0 0 1px var(--line),0 10px 35px #493c2518;background:var(--paper);}
+.memorial-cover img,.memorial-cover.v5-cover img {display:block;width:auto;max-width:100%;height:auto;max-height:clamp(300px,58vh,620px);object-fit:contain;border-radius:2px;margin-inline:auto;}
+.memorial-copy blockquote {border-block:1px solid var(--line);text-align:center;color:var(--green);}
+.memorial-copy>section:not(.remembrance)>h2 {border-bottom:1px solid var(--line);padding-bottom:12px;}
+.remembrance {background:var(--surface);border:1px solid var(--line);border-radius:8px;}
+.tribute-garden {background:radial-gradient(ellipse at 50% 10%,#fffdf1,transparent 65%),linear-gradient(#f6efe2,#e7dbc5);border:1px solid #d7c7ae;border-radius:6px;}
+.garden-token,.memory-author small {color:var(--muted);}
+.remembrance-actions button,.remembrance-letter {background:var(--paper);border-color:var(--line);color:var(--green);}
+.remembrance-actions button[aria-pressed=true] {background:#e9d7b9;color:#60451f;border-color:#ad8752;}
+.remembrance-letter summary {color:var(--green);}
+.memory-avatar {background:var(--surface);border-color:var(--line);color:var(--green);}
+.memorial-copy article.panel {border-left:3px solid #b89b6b;}
+.steps .active {border-color:var(--gold-ink);}
+
+@media(max-width:1199px) {
+  .desktop-nav,.nav-actions {display:none;}
+  .top {grid-template-columns:1fr auto;min-height:72px;}
+  .mobile-menu {display:block;}
+}
+@media(max-width:767px) {
+  .top {min-height:64px;gap:12px;}
+  .memorial-hero .hero {min-height:clamp(620px,92svh,760px);padding:100px 0 44px;}
+  .memorial-hero .hero-backdrop img {object-position:51% 38%;}
+  .hero-backdrop::after {background:linear-gradient(180deg,#171b1630 0%,#171b1626 22%,#171b1699 52%,#1b1d1aed 77%,#1b1d1a 100%);}
+  .memorial-hero .hero-copy {gap:18px;}
+  .memorial-hero h1 {font-size:clamp(2.85rem,8.8vw,4.5rem);line-height:1.02;}
+  .memorial-hero .actions {margin-top:4px;gap:10px;width:100%;}
+  .memorial-hero .button {padding-inline:16px;min-height:48px;font-size:.875rem;}
+  .desktop-break {display:none;}
+  .mural-card {padding:5px;}
+  .mural-body {padding:10px 4px 4px;}
+  .mural-dedication {font-size:.8125rem;}
+  .page-heading {padding-bottom:18px;margin-bottom:20px;}
+  .page-heading-photo {min-height:200px;padding:20px;}
+  .page-heading-photo .page-heading-copy {width:85%;}
+  .page-heading-photo h1 {font-size:clamp(2.4rem,9vw,3.4rem);}
+  .heading-photo {left:15%;}
+  .heading-photo::after {background:linear-gradient(90deg,var(--dark),#282d25d9 54%,#282d2560);}
+  .memorial-cover,.memorial-cover.v5-cover {border-width:5px;}
+}
+@media(max-width:430px) {
+  .memorial-hero .actions {display:grid;grid-template-columns:1fr 1fr;}
+  .memorial-hero .button {padding-inline:8px;}
+  .memorial-hero .button svg {display:none;}
+}

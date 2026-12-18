@@ -47,7 +47,7 @@ export function DemoGallery({query,filter}:{query:string;filter:string}) {
   const hits=loadBrowserTributes(state).filter(pet=>matchesTribute(pet,query,filter));
   const pages=Math.max(1,Math.ceil(hits.length/9));
   const position=Math.min(page,pages);
-  return <section className="shell section"><Heading title="Explorar memoriales" description="Cada historia guarda una forma distinta de querer."/>
+  return <section className="shell section"><Heading title="Explorar memoriales" description="Cada historia guarda una forma distinta de querer." photo="/photos/milo.webp"/>
     <form className="filters" method="get"><label>Nombre<input name="q" type="search" placeholder="Buscá una mascota" maxLength={80} defaultValue={query}/></label><label>Especie<select name="especie" defaultValue={filter}><option value="">Todas</option><option value="perro">Perros</option><option value="gato">Gatos</option><option value="otra">Otras mascotas</option></select></label><button className="button">Buscar</button></form>
     {hits.length?<div className="grid three">{hits.slice((position-1)*9,position*9).map(pet=><Card key={pet.id} pet={pet} image={<BrowserPhoto source={JSON.parse(pet.photos)[0]} alt={pet.name}/>}/>)}</div>:<div className="panel"><h2>No encontramos memoriales</h2><p>Probá con otro nombre o elegí otra especie.</p><Link href="/memoriales">Limpiar filtros</Link></div>}
     {pages>1&&<nav className="actions pagination" aria-label="Paginación">{position>1&&<button className="button outline" onClick={()=>setPage(position-1)}>Anterior</button>}<span>{position} de {pages}</span>{position<pages&&<button className="button outline" onClick={()=>setPage(position+1)}>Siguiente</button>}</nav>}

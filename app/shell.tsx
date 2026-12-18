@@ -18,7 +18,7 @@ export function Shell({children,user}:{children:React.ReactNode;user:boolean}) {
         <nav className="desktop-nav" aria-label="Navegación principal"><SiteLinks/></nav>
         <div className="nav-actions">
           <Link className="account-link" href={user?"/dashboard":"/iniciar-sesion"}>{user?"Mi panel":"Iniciar sesión"}</Link>
-          <Link className="button" href="/crear-memorial">Crear memorial</Link>
+          <Link className="button" href="/crear-memorial">Crear obituario</Link>
         </div>
         <MobileMenu user={user}/>
       </div>
@@ -33,6 +33,7 @@ export function Shell({children,user}:{children:React.ReactNode;user:boolean}) {
           <Link href="/memoriales">Memoriales</Link>
           <Link href="/#como-funciona">Cómo funciona</Link>
           <Link href="/planes">Planes</Link>
+          <Link href="/#preguntas-frecuentes">Preguntas frecuentes</Link>
         </nav>
         <nav aria-label="Información y ayuda">
           <h2>Información</h2>

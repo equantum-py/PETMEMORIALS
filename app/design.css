@@ -1,18 +1,22 @@
 :root {
-  --ivory: #faf8f3;
-  --paper: #fffdf9;
-  --ink: #292d29;
-  --green: #304a3d;
-  --green-hover: #23382e;
-  --surface: #edf0e9;
-  --beige: #eee5d8;
-  --muted: #505c53;
-  --line: #d9ded4;
-  --outline: #909c90;
-  --focus: #914e39;
-  --rose: #854b3d;
-  --shadow: 0 8px 22px #26392c0a;
-  --shadow-raised: 0 8px 24px #26392c15;
+  --ivory: #f7f3eb;
+  --paper: #fffdf8;
+  --ink: #302e29;
+  --green: #353a31;
+  --green-hover: #272c24;
+  --surface: #eee9df;
+  --beige: #e8ddcc;
+  --muted: #61594d;
+  --line: #ddd3c2;
+  --outline: #a39783;
+  --focus: #845b27;
+  --rose: #785737;
+  --gold: #cb9c52;
+  --gold-hover: #dfb36c;
+  --dark: #282d25;
+  --gold-ink: #785421;
+  --shadow: 0 8px 22px #352a1c0a;
+  --shadow-raised: 0 8px 24px #352a1c15;
   --serif: "Cormorant Garamond Variable", Georgia, serif;
   --sans: "DM Sans Variable", sans-serif;
   --text-xs: .75rem;
@@ -32,7 +36,7 @@
   --space-8: 64px;
   --gutter: var(--space-4);
   --grid-gap: var(--space-3);
-  --radius: 12px;
+  --radius: 6px;
   --control: 48px;
   --container: 1280px;
 }

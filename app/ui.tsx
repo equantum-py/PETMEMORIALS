@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, PawPrint } from "lucide-react";
 import { type Memorial, type Plan } from "../lib/models";
 import { species } from "../lib/content";
 
@@ -20,4 +20,9 @@ export function PlanCards({plans,selected,choose}:{plans:Plan[];selected?:string
   </article>)}</div>;
 }
 export function Notice({message}:{message?:string}) {return message?<p className="notice" role="status">{message}</p>:null;}
-export function Heading({title,description}:{title:string;description?:string}) {return <div className="page-heading"><h1>{title}</h1>{description&&<p>{description}</p>}</div>;}
+export function Heading({title,description,photo}:{title:string;description?:string;photo?:string}) {
+  return <div className={"page-heading"+(photo?" page-heading-photo":"")}>
+    <div className="page-heading-copy"><span className="heading-motif" aria-hidden="true"><PawPrint size={20}/></span><h1>{title}</h1>{description&&<p>{description}</p>}</div>
+    {photo&&<div className="heading-photo" aria-hidden="true"><Photo src={photo} alt="" eager/></div>}
+  </div>;
+}

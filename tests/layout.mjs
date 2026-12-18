@@ -44,15 +44,16 @@ try {
         overflow:document.documentElement.scrollWidth>innerWidth,
         rows:[...rowMap.values()],
         hero:box(".hero").left,mural:box(".mural .shell").left,footer:box(".footer").left,
-        shell:box(".hero").width, planButtons:positions(".plan-action .button"),steps:positions(".step"),
+        shell:box(".hero").width,stage:box(".memorial-hero").width,viewport:innerWidth, planButtons:positions(".plan-action .button"),steps:positions(".step"),
       };
     });
     const count=width>=960?4:width>=768?3:2;
-    assert.equal(layout.rows.length,12/count);
+    assert.equal(layout.rows.length,Math.ceil(8/count));
     assert.equal(layout.overflow,false);
+    assert.equal(layout.stage,layout.viewport);
     assert(layout.shell<=1280 && layout.hero===layout.mural && layout.mural===layout.footer);
-    for(const row of layout.rows){
-      assert.equal(row.length,count);
+    for(const [index,row] of layout.rows.entries()){
+      assert.equal(row.length,Math.min(count,8-index*count));
       const [height,,credit]=row[0];
       for(const [h,ratio,y,font,clamp] of row){
         assert(Math.abs(h-height)<1 && Math.abs(y-credit)<1 && Math.abs(ratio-4/3)<.01);
@@ -74,7 +75,7 @@ try {
   await page.setViewportSize({width:390,height:844});
   const menu=page.locator(".mobile-menu");
   await menu.locator("summary").click();
-  await menu.getByRole("link",{name:"Explorar memoriales"}).waitFor();
+  await menu.getByRole("link",{name:"Obituarios"}).waitFor();
   await menu.locator("summary").press("Escape");
   assert.equal(await menu.getAttribute("open"),null);
   await page.locator(".faq summary").first().click();
